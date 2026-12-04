@@ -1,0 +1,9 @@
+fuente,total_productos,con_precio,precio_medio,mas_caro_nombre,mas_caro_precio,mas_barato_nombre,mas_barato_precio
+atlanticajuegos.csv,12,12,48.58,5-12-2026 Preventa: Tomb Kings Of Khemri: Battle March Army,125.37,5-12-2026 Preventa: Blood Bowl: Spike! Issue 23,12.59
+kingdomwargames.csv,0,0,,,,,
+otrapartida10.csv,30,25,6.03,"Dry Brush Set Pelo Natural (S, M y L)",26.9,Game Color 055 Dorado Pulido 18ml,3.3
+
+categoria,productos,con_precio,precio_medio
+Otro,6,2,16.4
+Pincel,6,6,10.17
+Pintura,18,17,3.35

@@ -527,14 +527,14 @@ if __name__ == "__main__":
     print(f"Resumen exportado: {p5}")
 
     print("\n=== TAREA 6: Actualización de la Ficha del Mundo ===")
-    # Calcular rango de Battleforce de Atlántica Juegos si existen
+    # Calcular rango de precios observados en Atlántica Juegos (minorista oficial)
     rango = None
     try:
         df_a = pd.read_csv(os.path.join(RUTA, "atlanticajuegos.csv"), encoding="utf-8")
         df_a["p"] = df_a["precio_actual"].apply(limpiar_precio)
-        df_battle = df_a[df_a["nombre"].str.contains("Battleforce|battleforce", case=False, na=False)]
-        if not df_battle.empty and df_battle["p"].notna().any():
-            rango = f"{df_battle['p'].min():.2f} € - {df_battle['p'].max():.2f} €"
+        df_val = df_a[df_a["p"].notna()]
+        if not df_val.empty:
+            rango = f"{df_val['p'].min():.2f} € - {df_val['p'].max():.2f} €"
     except Exception:
         rango = None
 
