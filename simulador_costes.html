@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de costes — Warhammer 40k</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0c0f;
+    --panel: #14161a;
+    --accent: #c5a45e;
+    --accent-hover: #e0c48c;
+    --text: #e8e8e8;
+    --muted: #9aa0a6;
+    --border: #2a2d33;
+    --total: #ffd166;
+  }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+  }
+  h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 26px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  select, input[type="checkbox"] {
+    width: 100%;
+    padding: 10px;
+    background: #0f1114;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  select option { background: #0f1114; color: var(--text); }
+  .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+  .checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+  }
+  .price-tag {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    margin-left: 10px;
+  }
+  .btn-outline:hover { background: var(--accent); color: var(--bg); }
+  #resultado {
+    margin-top: 24px;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: none;
+  }
+  #resultado.show { display: block; }
+  .total {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--total);
+    margin-top: 10px;
+  }
+  .detalle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .advertencia {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Simulador de costes</h1>
+    <div class="subtitle">Calcula tu presupuesto personalizado antes de comprar</div>
+  </header>
+
+  <div class="panel">
+    <h2>1. Elige tu facción</h2>
+    <label for="faccion">Facción base</label>
+    <select id="faccion">
+      <option value="0">Selecciona una facción</option>
+      <option value="85000">Space Marines (estimado · verificar en tienda oficial)</option>
+      <option value="70000">Orks (estimado · verificar en tienda oficial)</option>
+      <option value="90000">Necrones (estimado · verificar en tienda oficial)</option>
+    </select>
+
+    <h2>2. Añade accesorios opcionales</h2>
+    <div class="checkbox-group">
+      <label class="row">
+        <span>Set de pinturas</span>
+        <input type="checkbox" value="25000" id="pinturas">
+        <span class="price-tag">+25,00 € (estimado)</span>
+      </label>
+      <label class="row">
+        <span>Códice</span>
+        <input type="checkbox" value="22000" id="codice">
+        <span class="price-tag">+22,00 € (estimado)</span>
+      </label>
+      <label class="row">
+        <span>Dados</span>
+        <input type="checkbox" value="12000" id="dados">
+        <span class="price-tag">+12,00 € (estimado)</span>
+      </label>
+      <label class="row">
+        <span>Pinceles</span>
+        <input type="checkbox" value="15000" id="pinceles">
+        <span class="price-tag">+15,00 € (estimado)</span>
+      </label>
+    </div>
+
+    <button class="btn btn-primary" id="calcular">Calcular presupuesto</button>
+    <button class="btn btn-outline" id="descargar">Descargar presupuesto</button>
+
+    <div id="resultado">
+      <div class="total" id="total">Total: 0,00 €</div>
+      <div class="detalle" id="detalle">Desglose aparecerá aquí.</div>
+    </div>
+
+    <div class="advertencia">
+      Los precios de facciones y accesorios marcados como "estimado" son datos pendientes de verificar en la tienda oficial de Games Workshop / Warhammer.com.
+      El único dato canónico es: Set de Iniciación ~61,50 € · Combat Patrol $177.
+    </div>
+  </div>
+</div>
+
+<script>
+  const accesorios = {
+    pinturas: { id: 'pinturas', nombre: 'Set de pinturas', precio: 25000 },
+    codice:   { id: 'codice',   nombre: 'Códice',           precio: 22000 },
+    dados:    { id: 'dados',    nombre: 'Dados',            precio: 12000 },
+    pinceles: { id: 'pinceles', nombre: 'Pinceles',         precio: 15000 },
+  };
+
+  function formatear(cents) {
+    return (cents / 100).toFixed(2).replace('.', ',');
+  }
+
+  document.getElementById('calcular').addEventListener('click', () => {
+    const faccionSelect = document.getElementById('faccion');
+    const base = parseInt(faccionSelect.value, 10) || 0;
+    const faccionTexto = faccionSelect.options[faccionSelect.selectedIndex].text.replace(/\s*\(estimado.*\)/i, '').trim();
+
+    let total = base;
+    const seleccionados = [];
+
+    if (base > 0) seleccionados.push({ nombre: faccionTexto, precio: base });
+
+    Object.values(accesorios).forEach((acc) => {
+      const cb = document.getElementById(acc.id);
+      if (cb.checked) {
+        total += acc.precio;
+        seleccionados.push({ nombre: acc.nombre, precio: acc.precio });
+      }
+    });
+
+    const totalDiv = document.getElementById('total');
+    const detalleDiv = document.getElementById('detalle');
+    const resultado = document.getElementById('resultado');
+
+    totalDiv.textContent = `Total estimado: ${formatear(total)} €`;
+
+    let html = '<strong>Desglose:</strong><ul style="margin-left:20px; margin-top:6px; color:#e8e8e8;">';
+    seleccionados.forEach((s) => {
+      html += `<li>${s.nombre}: ${formatear(s.precio)} €</li>`;
+    });
+    html += '</ul>';
+    detalleDiv.innerHTML = html;
+
+    resultado.classList.add('show');
+    resultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('descargar').addEventListener('click', () => {
+    const faccionSelect = document.getElementById('faccion');
+    const base = parseInt(faccionSelect.value, 10) || 0;
+    const faccionTexto = faccionSelect.options[faccionSelect.selectedIndex].text;
+
+    let total = base;
+    const lineas = [];
+    lineas.push('PRESUPUESTO WARHAMMER 40K');
+    lineas.push('========================');
+    lineas.push('');
+    lineas.push('Facción base: ' + faccionTexto);
+    if (base > 0) { total += 0; lineas.push('Precio base: ' + formatear(base) + ' €'); }
+
+    Object.values(accesorios).forEach((acc) => {
+      const cb = document.getElementById(acc.id);
+      if (cb.checked) {
+        total += acc.precio;
+        lineas.push('- ' + acc.nombre + ': ' + formatear(acc.precio) + ' €');
+      }
+    });
+
+    lineas.push('');
+    lineas.push('TOTAL ESTIMADO: ' + formatear(total) + ' €');
+    lineas.push('');
+    lineas.push('Nota: Precios marcados como estimado son pendientes de verificar en la tienda oficial de Games Workshop / Warhammer.com.');
+    lineas.push('Dato canónico: Set de Iniciación ~61,50 € · Combat Patrol $177.');
+
+    const contenido = lineas.join('\n');
+    const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'presupuesto_warhammer40k.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>
+
+</body>
+</html>

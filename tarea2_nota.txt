@@ -1,0 +1,4 @@
+# TAREA 2 - Goblin Trader
+# URL base: https://goblintrader.es/es/14212100-Warhammer-40k
+# Metodo: requests + BeautifulSoup
+# Productos extraidos: 48

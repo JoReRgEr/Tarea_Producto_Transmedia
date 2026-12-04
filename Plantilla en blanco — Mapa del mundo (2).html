@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Plantilla en blanco — Mapa del mundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF; --paper-soft:#FFFFFF;
+    --ink:#000000; --ink-soft:#000000; --ink-faint:#000000;
+    --blue:#000000; --blue-soft:#FFFFFF;
+    --gold:#000000; --gold-soft:#FFFFFF;
+    --line:#CCCCCC; --line-soft:#E5E5E5;
+    --vacio:#000000;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#FFFFFF; --paper-soft:#FFFFFF;
+      --ink:#000000; --ink-soft:#000000; --ink-faint:#000000;
+      --blue:#000000; --blue-soft:#FFFFFF;
+      --gold:#000000; --gold-soft:#FFFFFF;
+      --line:#CCCCCC; --line-soft:#E5E5E5;
+      --vacio:#000000;
+      color-scheme:light;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:1060px;margin:0 auto;padding:40px 28px 26px}
+  p{margin:0}
+  a{color:var(--blue)}
+  button,[role="button"]{min-height:2rem}
+
+  /* ---------- Encabezado ---------- */
+  .kicker{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  .kicker .vacio{letter-spacing:.22em}
+  h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(2rem,5vw,2.6rem);line-height:1.08;font-weight:700;color:var(--blue);margin:0;letter-spacing:-.01em}
+  h1 .acento{color:var(--gold);font-style:italic;font-weight:600}
+  .subhead{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline;margin-top:12px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+  .subhead .serie{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.06rem;color:var(--ink-soft)}
+  .subhead .firma{font-size:.82rem;color:var(--ink-faint);font-weight:500;letter-spacing:.02em}
+
+  .vacio{color:var(--vacio);font-style:italic}
+  .vacio-normal{color:var(--vacio)}
+
+  /* ---------- Lienzo: el esquema ---------- */
+  .lienzo{border:1.5px solid var(--blue);padding:44px 46px 40px;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;background:var(--paper)}
+  .pieza{display:block;text-decoration:none;color:inherit;border:1.5px dashed var(--blue);background:var(--paper);padding:18px 20px 15px;scroll-margin-top:16px;min-height:132px}
+  .pieza:hover{border-style:solid}
+  .pieza .num{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .pieza .num i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block;background:var(--blue);opacity:1}
+  .pieza h2{font-family:"Newsreader",Georgia,serif;font-size:1.32rem;line-height:1.2;font-weight:700;color:var(--vacio);margin:0 0 7px;font-style:italic}
+  .pieza p.desc{font-size:.9rem;line-height:1.5;color:var(--vacio);margin:0 0 11px;font-style:italic}
+  .pieza p.fuente{font-size:.76rem;line-height:1.5;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:9px;margin:0}
+  .pieza p.fuente strong{color:var(--gold);font-weight:700}
+  .pieza p.ver{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:10px;opacity:1}
+  .pieza-1{grid-column:1/-1;justify-self:center;width:min(520px,82%)}
+  .pieza-2{grid-column:1}
+  .pieza-3{grid-column:2}
+
+  .mundo{grid-column:1/-1;justify-self:center;width:264px;height:264px;border:2.5px solid var(--blue);border-radius:50%;outline:1px solid var(--gold);outline-offset:7px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+  .mundo .num{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 9px}
+  .mundo p.tema{font-family:"Newsreader",Georgia,serif;font-size:1.08rem;line-height:1.42;font-weight:600;color:var(--vacio);margin:0 0 10px;font-style:italic}
+  .mundo p.datos{font-size:.74rem;line-height:1.5;color:var(--vacio);margin:0;font-style:italic}
+
+  .etiqueta{background:var(--paper);border:1.5px solid var(--blue);padding:8px 12px;font-size:.8rem;line-height:1.45;color:var(--vacio);font-style:italic}
+  .etiqueta strong{display:block;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-style:normal}
+  .flecha-1{grid-column:1/-1;position:relative;height:118px}
+  .flecha-1 svg{position:absolute;inset:0;width:100%;height:100%}
+  .flecha-1 .etiqueta{position:absolute;top:50%;left:calc(50% + 22px);transform:translateY(-50%);max-width:310px;width:calc(50% - 34px)}
+  .flecha-2,.flecha-3{position:relative;height:132px}
+  .flecha-2{grid-column:1}.flecha-3{grid-column:2}
+  .flecha-2 svg,.flecha-3 svg{position:absolute;inset:0;width:100%;height:100%}
+  .flecha-2 .etiqueta{position:absolute;left:0;bottom:6px;max-width:255px}
+  .flecha-3 .etiqueta{position:absolute;right:0;bottom:6px;max-width:255px}
+  .solo-movil{display:none}
+  .lienzo-nota{grid-column:1/-1;margin-top:26px;border-top:1px solid var(--line);padding-top:13px;font-size:.84rem;line-height:1.55;color:var(--vacio);font-style:italic}
+  .lienzo-nota strong{color:var(--ink-soft);font-style:normal}
+
+  /* ---------- Fichas ---------- */
+  .fichas{margin-top:30px;display:flex;flex-direction:column;gap:20px}
+  .ficha{border:1.5px solid var(--blue);padding:20px 22px 10px;background:var(--paper);scroll-margin-top:16px}
+  .ficha.flash{outline:3px solid var(--gold);outline-offset:3px}
+  .ficha h2{font-family:"Newsreader",Georgia,serif;font-size:1.32rem;line-height:1.2;font-weight:700;color:var(--blue);margin:0 0 8px;padding-bottom:10px;border-bottom:1.5px solid var(--blue)}
+  .ficha h2 .hist{font-family:"Archivo",sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px}
+  .ficha h2 .hist .vacio{letter-spacing:.14em}
+  .ficha h2 .titulo-vacio{color:var(--vacio);font-style:italic}
+  .ficha dl{margin:0}
+  .campo{display:grid;grid-template-columns:235px 1fr;column-gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .campo:last-child{border-bottom:none}
+  .campo dt{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.55;color:var(--blue);margin:0}
+  .campo dd{font-size:.93rem;line-height:1.55;color:var(--ink-soft);margin:0;min-height:1.55em}
+  .campo dd .lineas{display:block}
+  .campo dd .linea{display:block;border-bottom:1px dotted var(--line);height:1.55em}
+  .campo dd .linea:first-child{border-bottom:none;height:auto}
+  .campo dd ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;list-style:none}
+  .campo dd ul li{border-bottom:1px dotted var(--line);padding-bottom:6px;color:var(--vacio);font-style:italic}
+  .campo dd ul li:last-child{border-bottom:none}
+  .campo dd .canon{font-family:"Newsreader",Georgia,serif;font-size:1.12rem;line-height:1.45;color:var(--vacio);font-style:italic}
+
+  /* ---------- Pie ---------- */
+  footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:.84rem;color:var(--ink-faint)}
+  footer .vacio{font-size:.84rem}
+
+  /* ---------- Móvil: mismo esquema que en escritorio, solo escalado ---------- */
+  @media (max-width:760px){
+    .sheet{padding:20px 12px 16px}
+    h1{font-size:1.9rem}
+    .subhead .serie{font-size:.98rem}
+    .lienzo{padding:22px 14px 20px;column-gap:18px;margin-top:18px}
+    .pieza{padding:12px 10px 10px;min-height:108px}
+    .pieza .num{font-size:.6rem;letter-spacing:.11em;gap:6px}
+    .pieza .num i{width:8px;height:8px}
+    .pieza h2{font-size:1rem}
+    .pieza p.desc{font-size:.78rem;line-height:1.45}
+    .pieza p.fuente{font-size:.67rem}
+    .pieza p.ver{font-size:.64rem}
+    .pieza-1{width:82%}
+    .mundo{width:198px;height:198px;padding:20px}
+    .mundo .num{font-size:.66rem}
+    .mundo p.tema{font-size:.92rem;line-height:1.35}
+    .mundo p.datos{font-size:.65rem}
+    .flecha-1{height:88px}
+    .flecha-2,.flecha-3{height:102px}
+    .flecha-1 .etiqueta{left:calc(50% + 12px);width:calc(50% - 16px);max-width:none}
+    .flecha-2 .etiqueta{max-width:148px}
+    .flecha-3 .etiqueta{max-width:148px}
+    .etiqueta{padding:6px 8px;font-size:.67rem;line-height:1.4}
+    .etiqueta strong{font-size:.56rem;letter-spacing:.12em}
+    .solo-movil{display:none}
+    .lienzo-nota{font-size:.74rem;margin-top:18px}
+    .fichas{margin-top:22px;gap:16px}
+    .ficha{padding:16px 14px 8px}
+    .ficha h2{font-size:1.08rem}
+    .campo{grid-template-columns:116px 1fr;column-gap:12px;padding:8px 0}
+    .campo dt{font-size:.63rem;letter-spacing:.08em}
+    .campo dd{font-size:.82rem}
+    .campo dd .canon{font-size:.96rem}
+    footer{font-size:.76rem}
+  }
+  @media (max-width:380px){
+    .lienzo{padding:18px 10px 16px;column-gap:12px}
+    .pieza{padding:10px 8px 9px}
+    .mundo{width:176px;height:176px;padding:16px}
+    .flecha-2 .etiqueta,.flecha-3 .etiqueta{max-width:128px}
+    .campo{grid-template-columns:102px 1fr;column-gap:10px}
+  }
+  @media print{
+    .sheet{padding:20px 10px}
+    .pieza p.ver{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <p class="kicker">Comunicación en Ciencia de Datos · Proyecto transmedia</p>
+  <h1>Mapa del <span class="acento">mundo</span></h1>
+  <div class="subhead">
+    <p class="serie"><span class="vacio">[ Serie / proyecto — tres historias con datos, en tres piezas ]</span></p>
+    <p class="firma"><span class="vacio">[ Nombre · Lugar, fecha ]</span></p>
+  </div>
+
+  <!-- ================= EL ESQUEMA ================= -->
+  <section class="lienzo" aria-label="Mapa del mundo en blanco: el mundo en el centro y las tres piezas alrededor, con una flecha de entrada por audiencia">
+
+    <a class="pieza pieza-1" href="#ficha-pieza-1">
+      <p class="num"><i aria-hidden="true"></i>Pieza 1 · <span class="vacio-normal">[ Formato / medio ]</span></p>
+      <h2>[ Título de la pieza 1 ]</h2>
+      <p class="desc">[ Descripción breve: qué es la pieza, qué cuenta y su dato principal. ]</p>
+      <p class="fuente"><strong>Fuente:</strong> <span class="vacio">[ … ]</span></p>
+      <p class="ver">Ver su ficha ↓</p>
+    </a>
+
+    <div class="flecha-1">
+      <svg viewBox="0 0 100 118" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="punta1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" opacity="1"></path>
+          </marker>
+        </defs>
+        <line x1="50" y1="2" x2="50" y2="110" stroke="#000000" stroke-opacity="1" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta1)"></line>
+      </svg>
+      <span class="solo-movil" aria-hidden="true">↓</span>
+      <div class="etiqueta">
+        <strong>Entrada · Pieza 1</strong>
+        [ Audiencia que entra por esta pieza. ]
+      </div>
+    </div>
+
+    <div class="mundo">
+      <p class="num">Mundo</p>
+      <p class="tema">[ Tema del mundo, en una frase. ]</p>
+      <p class="datos">[ Territorio · Periodo · Fuentes ]</p>
+    </div>
+
+    <div class="flecha-2">
+      <svg viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="punta2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" opacity="1"></path>
+          </marker>
+        </defs>
+        <line x1="30" y1="126" x2="88" y2="10" stroke="#000000" stroke-opacity="1" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta2)"></line>
+      </svg>
+      <span class="solo-movil" aria-hidden="true">↑</span>
+      <div class="etiqueta">
+        <strong>Entrada · Pieza 2</strong>
+        [ Audiencia que entra por esta pieza. ]
+      </div>
+    </div>
+
+    <div class="flecha-3">
+      <svg viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="punta3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" opacity="1"></path>
+          </marker>
+        </defs>
+        <line x1="70" y1="126" x2="12" y2="10" stroke="#000000" stroke-opacity="1" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta3)"></line>
+      </svg>
+      <span class="solo-movil" aria-hidden="true">↑</span>
+      <div class="etiqueta">
+        <strong>Entrada · Pieza 3</strong>
+        [ Audiencia que entra por esta pieza. ]
+      </div>
+    </div>
+
+    <a class="pieza pieza-2" href="#ficha-pieza-2">
+      <p class="num"><i aria-hidden="true"></i>Pieza 2 · <span class="vacio-normal">[ Formato / medio ]</span></p>
+      <h2>[ Título de la pieza 2 ]</h2>
+      <p class="desc">[ Descripción breve: qué es la pieza, qué cuenta y su dato principal. ]</p>
+      <p class="fuente"><strong>Fuente:</strong> <span class="vacio">[ … ]</span></p>
+      <p class="ver">Ver su ficha ↓</p>
+    </a>
+
+    <a class="pieza pieza-3" href="#ficha-pieza-3">
+      <p class="num"><i aria-hidden="true"></i>Pieza 3 · <span class="vacio-normal">[ Formato / medio ]</span></p>
+      <h2>[ Título de la pieza 3 ]</h2>
+      <p class="desc">[ Descripción breve: qué es la pieza, qué cuenta y su dato principal. ]</p>
+      <p class="fuente"><strong>Fuente:</strong> <span class="vacio">[ … ]</span></p>
+      <p class="ver">Ver su ficha ↓</p>
+    </a>
+
+    <p class="lienzo-nota"><strong>Cómo se reparten las historias:</strong> <span>[ Qué historia va a cada pieza y cómo se enlazan en un solo arco. ]</span></p>
+  </section>
+
+  <!-- ================= FICHAS ================= -->
+  <div class="fichas">
+
+    <section class="ficha" aria-label="Ficha del mundo en blanco">
+      <h2>Ficha del mundo</h2>
+      <dl>
+        <div class="campo">
+          <dt>Mundo (una frase)</dt>
+          <dd><span class="lineas"><span class="linea vacio">[ … ]</span><span class="linea"></span></span></dd>
+        </div>
+        <div class="campo">
+          <dt>Dato canónico</dt>
+          <dd>
+            <p class="canon">[ Dato del que cuelga todo el mundo, con cifra, año y contexto. ]</p>
+            <span class="lineas"><span class="linea"></span><span class="linea"></span></span>
+          </dd>
+        </div>
+        <div class="campo">
+          <dt>Fuente</dt>
+          <dd><span class="lineas"><span class="linea vacio">[ Fuente de cada pieza. ]</span><span class="linea"></span></span></dd>
+        </div>
+        <div class="campo">
+          <dt style="color:var(--ink)">Audiencia</dt>
+          <dd><span style="color:var(--ink)">[ Audiencia ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Una pregunta que el dato no responde</dt>
+          <dd><span class="lineas"><span class="linea vacio">[ ¿ … ? ]</span><span class="linea"></span></span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="ficha" id="ficha-pieza-1" aria-label="Ficha Pieza 1 en blanco">
+      <h2><span class="hist">Historia <span class="vacio">[ _ de _ ]</span></span>Pieza 1 · <span class="titulo-vacio">[ Título ]</span></h2>
+      <dl>
+        <div class="campo">
+          <dt>Pieza y formato / medio</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Audiencia</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Qué aporta que las otras no</dt>
+          <dd><span class="lineas"><span class="linea vacio">[ … ]</span><span class="linea"></span><span class="linea"></span></span></dd>
+        </div>
+        <div class="campo">
+          <dt>Acción</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Fuente</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="ficha" id="ficha-pieza-2" aria-label="Ficha Pieza 2 en blanco">
+      <h2><span class="hist">Historia <span class="vacio">[ _ de _ ]</span></span>Pieza 2 · <span class="titulo-vacio">[ Título ]</span></h2>
+      <dl>
+        <div class="campo">
+          <dt>Pieza y formato / medio</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Audiencia</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Qué aporta que las otras no</dt>
+          <dd><span class="lineas"><span class="linea vacio">[ … ]</span><span class="linea"></span><span class="linea"></span></span></dd>
+        </div>
+        <div class="campo">
+          <dt>Acción</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Fuente</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="ficha" id="ficha-pieza-3" aria-label="Ficha Pieza 3 en blanco">
+      <h2><span class="hist">Historia <span class="vacio">[ _ de _ ]</span></span>Pieza 3 · <span class="titulo-vacio">[ Título ]</span></h2>
+      <dl>
+        <div class="campo">
+          <dt>Pieza y formato / medio</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Audiencia</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Qué aporta que las otras no</dt>
+          <dd><span class="lineas"><span class="linea vacio">[ … ]</span><span class="linea"></span><span class="linea"></span></span></dd>
+        </div>
+        <div class="campo">
+          <dt>Acción</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+        <div class="campo">
+          <dt>Fuente</dt>
+          <dd><span class="vacio">[ … ]</span></dd>
+        </div>
+      </dl>
+    </section>
+
+  </div>
+
+  <footer>
+    <span>Comunicación en Ciencia de Datos · <span class="vacio">[ Serie / proyecto ]</span></span>
+    <span>_ / _</span>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll('.pieza').forEach(function (p) {
+    p.addEventListener('click', function () {
+      var target = document.querySelector(p.getAttribute('href'));
+      if (!target) return;
+      setTimeout(function () {
+        target.classList.add('flash');
+        setTimeout(function () { target.classList.remove('flash'); }, 1600);
+      }, 350);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla · Un hallazgo, un mundo transmedia</title>
+<style>
+  :root{
+    --ink:#111;
+    --muted:#6b6b6b;
+    --soft:#f2f2f2;
+    --rule:#222;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#e8e8e8;
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:11pt;
+    line-height:1.35;
+  }
+
+  /* ---------- barra de ayuda (solo pantalla) ---------- */
+  .toolbar{
+    max-width:210mm;margin:0 auto;padding:10px 4px 0;
+    font-family:"Segoe UI",Arial,sans-serif;font-size:12px;color:#333;
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  }
+  .toolbar strong{color:#000;}
+  .toolbar .kbd{
+    border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;
+    padding:1px 6px;background:#fff;font-size:11px;
+  }
+
+  /* ---------- página ---------- */
+  .page{
+    width:210mm;min-height:297mm;background:#fff;
+    margin:10mm auto;padding:14mm 15mm;
+    box-shadow:0 2px 14px rgba(0,0,0,.18);
+    position:relative;
+  }
+
+  /* ---------- cabecera ---------- */
+  .kicker{
+    font-family:"Segoe UI",Arial,sans-serif;
+    font-size:8pt;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  h1{
+    font-size:21pt;line-height:1.1;margin:3mm 0 4mm;font-weight:700;
+  }
+  .meta{
+    display:flex;gap:8mm;flex-wrap:wrap;
+    font-family:"Segoe UI",Arial,sans-serif;font-size:9pt;color:#333;
+    border-top:1.2px solid var(--rule);border-bottom:1.2px solid var(--rule);
+    padding:2.5mm 0;margin-bottom:6mm;
+  }
+  .meta span b{font-weight:600;}
+
+  h2{
+    font-family:"Segoe UI",Arial,sans-serif;
+    font-size:12pt;margin:0 0 3mm;font-weight:700;
+  }
+  .hint{
+    font-family:"Segoe UI",Arial,sans-serif;font-size:8.5pt;color:var(--muted);
+    margin:0 0 6mm;
+  }
+
+  /* ---------- campos ---------- */
+  .field{margin:0 0 5.5mm;}
+  .field > .label{
+    display:block;
+    font-family:"Segoe UI",Arial,sans-serif;font-size:8.5pt;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;color:#222;
+    margin-bottom:0.5mm;
+  }
+  .line{
+    min-height:7.5mm;
+    border-bottom:1px solid #444;
+    padding:1mm 1mm 1.5mm;
+    outline:none;
+  }
+  .line.tall{min-height:17mm;}
+  .line.short{min-height:6mm;}
+  .line:empty::before{
+    content:attr(data-hint);
+    color:#9a9a9a;font-size:9pt;font-style:italic;
+  }
+  .line:focus{background:#fafafa;}
+
+  .note{
+    font-family:"Segoe UI",Arial,sans-serif;font-size:8.5pt;color:#333;
+    background:var(--soft);border-left:3px solid #111;
+    padding:3mm 4mm;margin:0 0 6mm;
+  }
+  .note b{font-weight:700;}
+
+  /* ---------- ficha de pieza ---------- */
+  .ficha{
+    border:1.4px solid var(--rule);
+    padding:3mm 4mm 1.5mm;margin:0 0 4mm;
+    page-break-inside:avoid;
+  }
+  .ficha .titulo{
+    font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:9.5pt;
+    text-transform:uppercase;letter-spacing:.08em;
+    border-bottom:1px solid #bbb;padding-bottom:1mm;margin-bottom:2mm;
+  }
+  .row{
+    display:flex;align-items:flex-end;gap:3mm;margin-bottom:1.8mm;
+  }
+  .row .k{
+    font-family:"Segoe UI",Arial,sans-serif;font-size:8.5pt;color:#222;
+    white-space:nowrap;padding-bottom:1.2mm;
+  }
+  .row .v{flex:1;border-bottom:1px solid #777;min-height:6mm;padding:0 1mm;}
+  .row .v:empty::before{content:attr(data-hint);color:#a5a5a5;font-size:8.5pt;font-style:italic;}
+
+  /* ---------- mapa ---------- */
+  .mapwrap{border:1.4px solid var(--rule);padding:0;margin:0 0 6mm;}
+  svg{display:block;width:100%;height:auto;}
+
+  .controles{margin-top:2mm;}
+  .check{
+    display:flex;align-items:center;gap:3mm;
+    font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;
+    padding:1.6mm 0;border-bottom:1px solid #ddd;
+  }
+  .cb{
+    width:4.2mm;height:4.2mm;border:1.3px solid #111;display:inline-block;flex:0 0 auto;
+  }
+  .foot{
+    position:absolute;left:15mm;right:15mm;bottom:8mm;
+    display:flex;justify-content:space-between;
+    font-family:"Segoe UI",Arial,sans-serif;font-size:8pt;color:#777;
+    border-top:1px solid #ddd;padding-top:2mm;
+  }
+
+  /* ---------- impresión ---------- */
+  @page{size:A4;margin:0;}
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .page{
+      width:auto;min-height:0;margin:0;box-shadow:none;
+      padding:13mm 15mm;page-break-after:always;
+    }
+    .page:last-of-type{page-break-after:auto;}
+    .foot{position:static;margin-top:6mm;}
+    .line:empty::before,.row .v:empty::before{color:#c9c9c9;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>Plantilla A4</strong> · escribe directamente sobre las líneas ·
+  <span><span class="kbd">Ctrl</span> + <span class="kbd">P</span> → «Guardar como PDF»</span> ·
+  <span>márgenes: <strong>Ninguno</strong> · escala 100 % · A4</span>
+</div>
+
+<!-- ================= PÁGINA 1 ================= -->
+<section class="page">
+  <div class="kicker">Comunicación en Ciencia de Datos</div>
+  <h1>Ficha del mundo</h1>
+
+  <div class="meta">
+    <span><b>Equipo:</b> ____________________</span>
+    <span><b>Integrantes:</b> ________________________________</span>
+    <span><b>Fecha:</b> __________</span>
+  </div>
+
+  <div class="field">
+    <span class="label">Mundo (una frase)</span>
+    <div class="line" contenteditable="true"
+         data-hint="Territorio + actores + problema + tensión. Debe seguir teniendo sentido si le quitas la cifra."></div>
+  </div>
+
+  <div class="field">
+    <span class="label">Dato canónico</span>
+    <div class="line" contenteditable="true"
+         data-hint="Cifra + periodo + lugar + desagregación. Se copia igual en las tres piezas."></div>
+  </div>
+
+  <div class="field">
+    <span class="label">Fuente</span>
+    <div class="line" contenteditable="true"
+         data-hint="Autor, título, año, cuadro y enlace. Una sola fuente canónica."></div>
+  </div>
+
+  <div class="field">
+    <span class="label">Tres audiencias</span>
+    <div class="line short" contenteditable="true" data-hint="1."></div>
+    <div class="line short" contenteditable="true" data-hint="2."></div>
+    <div class="line short" contenteditable="true" data-hint="3."></div>
+  </div>
+
+  <div class="field">
+    <span class="label">Una pregunta que el dato no responde</span>
+    <div class="line tall" contenteditable="true"
+         data-hint="Política, territorio o familias. Que el cuadro estadístico no conteste y que el mundo sí necesite."></div>
+  </div>
+
+  <div class="note">
+    <b>La ficha es la biblia mínima del mundo:</b> cifra canónica, fuente y audiencias.
+    El tono se decide al diseñar las piezas. <b>El mundo no es la cifra:</b>
+    si escriben «las 454 viviendas», pregunten qué problema, territorio o política sostiene esa cifra.
+  </div>
+
+  <div class="foot"><span>Comunicación en Ciencia de Datos</span><span>1 / 3</span></div>
+</section>
+
+<!-- ================= PÁGINA 2 ================= -->
+<section class="page">
+  <div class="kicker">Comunicación en Ciencia de Datos</div>
+  <h1>Ficha de pieza</h1>
+  <p class="hint">Una ficha por pieza. Si son cuatro o cinco, una persona hace de editora y otra expone.
+    La fuente se anota en cada una.</p>
+
+  <div class="ficha">
+    <div class="titulo">Pieza 1</div>
+    <div class="row"><span class="k">Pieza y formato/medio</span>
+      <span class="v" contenteditable="true" data-hint="Qué es y en qué medio vive"></span></div>
+    <div class="row"><span class="k">Audiencia</span>
+      <span class="v" contenteditable="true" data-hint="La misma de la ficha del mundo"></span></div>
+    <div class="field" style="margin:0 0 1.5mm;">
+      <span class="label">Qué aporta que las otras no</span>
+      <div class="line tall" contenteditable="true"
+           data-hint="Una frase que ninguna otra pieza pueda firmar."></div>
+    </div>
+    <div class="row"><span class="k">Acción</span>
+      <span class="v" contenteditable="true" data-hint="Verbo concreto: revisar, exigir, solicitar, comparar…"></span></div>
+    <div class="row"><span class="k">Fuente</span>
+      <span class="v" contenteditable="true" data-hint="Igual que el dato canónico"></span></div>
+  </div>
+
+  <div class="ficha">
+    <div class="titulo">Pieza 2</div>
+    <div class="row"><span class="k">Pieza y formato/medio</span>
+      <span class="v" contenteditable="true" data-hint="Qué es y en qué medio vive"></span></div>
+    <div class="row"><span class="k">Audiencia</span>
+      <span class="v" contenteditable="true" data-hint="Distinta de la pieza 1"></span></div>
+    <div class="field" style="margin:0 0 1.5mm;">
+      <span class="label">Qué aporta que las otras no</span>
+      <div class="line tall" contenteditable="true"
+           data-hint="Si esta frase también sirve para la pieza 1, hay redundancia."></div>
+    </div>
+    <div class="row"><span class="k">Acción</span>
+      <span class="v" contenteditable="true" data-hint="Verbo concreto"></span></div>
+    <div class="row"><span class="k">Fuente</span>
+      <span class="v" contenteditable="true" data-hint="Igual que el dato canónico"></span></div>
+  </div>
+
+  <div class="ficha">
+    <div class="titulo">Pieza 3</div>
+    <div class="row"><span class="k">Pieza y formato/medio</span>
+      <span class="v" contenteditable="true" data-hint="Qué es y en qué medio vive"></span></div>
+    <div class="row"><span class="k">Audiencia</span>
+      <span class="v" contenteditable="true" data-hint="Distinta de las piezas 1 y 2"></span></div>
+    <div class="field" style="margin:0 0 1.5mm;">
+      <span class="label">Qué aporta que las otras no</span>
+      <div class="line tall" contenteditable="true"
+           data-hint="El aporte que cierra el mundo."></div>
+    </div>
+    <div class="row"><span class="k">Acción</span>
+      <span class="v" contenteditable="true" data-hint="Verbo concreto"></span></div>
+    <div class="row"><span class="k">Fuente</span>
+      <span class="v" contenteditable="true" data-hint="Igual que el dato canónico"></span></div>
+  </div>
+
+  <div class="note">
+    <b>Búsquedas en Internet.</b> Pueden buscar datos complementarios para enriquecer o comparar el caso.
+    Citen la fuente y distingan esos datos de los del caso. No inventen comparaciones.
+  </div>
+
+  <div class="foot"><span>Comunicación en Ciencia de Datos</span><span>2 / 3</span></div>
+</section>
+
+<!-- ================= PÁGINA 3 ================= -->
+<section class="page">
+  <div class="kicker">Comunicación en Ciencia de Datos</div>
+  <h1>Mapa del mundo</h1>
+  <p class="hint">Dibujen el mundo en el centro y las tres piezas alrededor.
+    Añadan una flecha de entrada por audiencia: la flecha indica por dónde entra ese público al mundo.</p>
+
+  <div class="mapwrap">
+    <svg viewBox="0 0 760 500" role="img" aria-label="Mapa del mundo con tres piezas alrededor">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/>
+        </marker>
+      </defs>
+
+      <!-- piezas -->
+      <rect x="270" y="18" width="220" height="70" fill="none" stroke="#111"
+            stroke-width="1.2" stroke-dasharray="6 4"/>
+      <text x="380" y="46" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#111">PIEZA 1</text>
+      <text x="380" y="70" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#555">audiencia:</text>
+
+      <rect x="30" y="412" width="220" height="70" fill="none" stroke="#111"
+            stroke-width="1.2" stroke-dasharray="6 4"/>
+      <text x="140" y="440" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#111">PIEZA 2</text>
+      <text x="140" y="464" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#555">audiencia:</text>
+
+      <rect x="510" y="412" width="220" height="70" fill="none" stroke="#111"
+            stroke-width="1.2" stroke-dasharray="6 4"/>
+      <text x="620" y="440" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#111">PIEZA 3</text>
+      <text x="620" y="464" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#555">audiencia:</text>
+
+      <!-- flechas de entrada -->
+      <line x1="380" y1="92" x2="380" y2="158" stroke="#111" stroke-width="1.4"
+            marker-end="url(#arrow)"/>
+      <line x1="250" y1="410" x2="315" y2="330" stroke="#111" stroke-width="1.4"
+            marker-end="url(#arrow)"/>
+      <line x1="510" y1="410" x2="445" y2="330" stroke="#111" stroke-width="1.4"
+            marker-end="url(#arrow)"/>
+
+      <text x="392" y="130" font-family="Segoe UI, Arial" font-size="10" fill="#666">entrada</text>
+
+      <!-- mundo -->
+      <circle cx="380" cy="250" r="95" fill="none" stroke="#111" stroke-width="1.6"/>
+      <text x="380" y="250" text-anchor="middle" font-family="Segoe UI, Arial"
+            font-size="17" font-weight="700" fill="#111">MUNDO</text>
+      <text x="380" y="272" text-anchor="middle" font-family="Segoe UI, Arial"
+            font-size="10.5" fill="#555">(una frase)</text>
+    </svg>
+  </div>
+
+  <h2>Controles</h2>
+  <div class="controles">
+    <div class="check"><span class="cb"></span> Cada pieza se entiende sola.</div>
+    <div class="check"><span class="cb"></span> Ninguna pieza repite a otra.</div>
+    <div class="check"><span class="cb"></span> La fuente aparece en las tres piezas.</div>
+  </div>
+
+  <div class="field" style="margin-top:7mm;">
+    <span class="label">Para la exposición</span>
+    <div class="line short" contenteditable="true" data-hint="Pieza que sobra y por qué."></div>
+    <div class="line short" contenteditable="true" data-hint="Pieza que falta y por qué."></div>
+  </div>
+
+  <div class="foot"><span>Comunicación en Ciencia de Datos</span><span>3 / 3</span></div>
+</section>
+
+</body>
+</html>
