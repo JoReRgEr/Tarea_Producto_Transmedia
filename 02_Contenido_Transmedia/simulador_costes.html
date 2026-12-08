@@ -300,6 +300,9 @@
 
   .foot{position:relative;z-index:2;border-top:1px solid var(--line);padding:28px 0 42px;color:var(--dim);font-size:.84rem;}
   .foot b{color:var(--gold);font-family:var(--font-display);letter-spacing:.16em;text-transform:uppercase;font-weight:700;}
+  .foot .repo{margin-top:12px;font-size:.9rem;color:var(--ash);}
+  .foot .repo a{color:var(--gold-2);border-bottom:1px solid rgba(200,161,92,.4);}
+  @media (max-width:600px){.brand span{display:none;}}
 
   @media print{
     body{background:#fff;color:#111;}
@@ -320,7 +323,8 @@
     <span>Simulador de costes</span>
   </div>
   <div class="top-actions">
-    <a href="Guia_Compras_Warhammer40k.html">← Guía de compras</a>
+    <a href="./landing_page.html">Inicio</a>
+    <a href="./Guia_Compras_Warhammer40k.html">← Guía de compras</a>
     <span class="chip"><span class="dot-live"></span><span id="top-count">0 ítems</span></span>
   </div>
 </header>
@@ -409,6 +413,10 @@
   <div class="wrap">
     <b>Producto transmedia escolar</b> · Comunicación en Ciencia de Datos · Datos: Goblin Trader, Otra Partida 10 y Games Workshop.
     Warhammer 40.000 es una marca de Games Workshop; esta página es un trabajo educativo sin afiliación comercial.
+    <p class="repo">
+      Este es un proyecto escolar de comunicación. Puedes ver el código y los datos en
+      <a href="https://github.com/JoReRgEr/Tarea_Producto_Transmedia" target="_blank" rel="noopener noreferrer">mi repositorio de GitHub</a>.
+    </p>
   </div>
 </footer>
 
