@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía de compras inteligentes · Warhammer 40.000</title>
-<meta name="description" content="Guía de compras para iniciarse en Warhammer 40.000: precios oficiales, qué regalar, cómo ahorrar y un protocolo de cinco verificaciones antes de comprar.">
+<meta name="description" content="Guía de compras para iniciarse en Warhammer 40.000: precios oficiales y de minoristas, qué regalar, cómo ahorrar y un protocolo de cinco verificaciones antes de comprar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -600,6 +600,65 @@
   }
   .foot p{margin:6px 0 0;color:var(--dim);font-size:.86rem;max-width:52ch;}
 
+  /* ---------- tabla de precios observados ---------- */
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:0 0 26px;}
+  .stat{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:16px 18px;}
+  .stat .k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;}
+  .stat .v{font-family:var(--font-display);font-size:1.7rem;color:var(--gold-2);display:block;margin-top:6px;line-height:1;}
+  .stat .s{display:block;font-size:.82rem;color:var(--dim);margin-top:6px;}
+
+  .table-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center;}
+  .table-tools select,.table-tools input[type="search"]{
+    background:#0a0a0c;border:1px solid var(--line);color:var(--bone);
+    font-family:var(--font-mono);font-size:12px;padding:9px 10px;
+  }
+  .table-tools input[type="search"]{flex:1 1 220px;min-width:170px;}
+  .table-tools select:focus,.table-tools input:focus{outline:0;border-color:var(--gold);}
+  .table-tools option{background:#0a0a0c;color:#e9dfc9;}
+  input[type="checkbox"],input[type="radio"]{accent-color:var(--gold);}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--ash);cursor:pointer;text-transform:uppercase;letter-spacing:.1em;}
+
+  .table-wrap{border:1px solid var(--line);max-height:560px;overflow:auto;}
+  table.precios{width:100%;border-collapse:collapse;font-size:.92rem;}
+  table.precios thead th{
+    position:sticky;top:0;z-index:2;background:#0d0d10;text-align:left;
+    font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap;
+  }
+  table.precios td{padding:11px 14px;border-bottom:1px solid #1c1a16;color:var(--ash);vertical-align:middle;}
+  table.precios td.name{color:var(--bone);min-width:250px;}
+  table.precios tr:hover td{background:rgba(200,161,92,.04);}
+  table.precios td.num{font-family:var(--font-mono);white-space:nowrap;}
+  table.precios td.price{color:var(--gold-2);font-family:var(--font-display);font-size:1rem;white-space:nowrap;}
+  table.precios td.old{color:var(--dim);text-decoration:line-through;font-family:var(--font-mono);font-size:.82rem;white-space:nowrap;}
+  table.precios .pill{display:inline-block;border:1px solid var(--line);padding:1px 7px;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+  table.precios .pill.off{color:var(--ok);border-color:rgba(138,154,82,.4);}
+  table.precios .pill.out{color:#d08a63;border-color:rgba(208,138,99,.4);}
+  table.precios .pill.official{color:var(--gold);border-color:rgba(200,161,92,.4);}
+  .table-note{font-family:var(--font-mono);font-size:10.5px;color:var(--dim);margin-top:10px;letter-spacing:.04em;}
+
+  @media (max-width:760px){
+    table.precios th:nth-child(2),table.precios td:nth-child(2),
+    table.precios th:nth-child(3),table.precios td:nth-child(3),
+    table.precios th:nth-child(4),table.precios td:nth-child(4){display:none;}
+  }
+
+  .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:26px;}
+  .store{border:1px solid var(--line);padding:16px 18px;background:linear-gradient(180deg,#111013,#0c0b0d);}
+  .store .s-name{font-family:var(--font-display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);}
+  .store .s-n{font-family:var(--font-mono);font-size:10px;color:var(--gold);margin-top:4px;display:block;}
+  .store p{margin:8px 0 0;font-size:.85rem;color:var(--dim);}
+  .store.err{border-color:rgba(208,138,99,.35);}
+  .store.err .s-n{color:#d08a63;}
+
+  .badge-obs{color:#a9bd84;border-color:rgba(169,189,132,.4);background:rgba(169,189,132,.06);}
+
+  .gift .shop{
+    margin:0 0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+    color:#a9bd84;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+
   /* ---------- varios ---------- */
   .is-hidden{display:none !important;}
 
@@ -620,6 +679,12 @@
     .sec{padding:18px 0;}
     a{color:#111;}
     .check input:checked + .check-box{background:#6b4c14;}
+    .table-tools,.table-note{display:none !important;}
+    .table-wrap{max-height:none;border-color:#bbb !important;}
+    table.precios thead th{background:#eee !important;color:#333 !important;border-color:#bbb !important;}
+    table.precios td{color:#222 !important;border-color:#ddd !important;}
+    table.precios td.name{color:#111 !important;}
+    .stat,.store,.stat-row{background:#fff !important;border-color:#bbb !important;}
   }
 </style>
 </head>
@@ -639,6 +704,7 @@
   <nav class="nav" aria-label="Secciones">
     <a href="#universo">Universo</a>
     <a href="#precios">Precios</a>
+    <a href="#precios-reales">Tiendas</a>
     <a href="#regalar">Regalar</a>
     <a href="#ahorrar">Ahorrar</a>
     <a href="#checklist">Protocolo</a>
@@ -680,7 +746,7 @@
   <div class="hero-orb" aria-hidden="true">
     <svg class="sigil-svg" viewBox="0 0 400 400">
       <defs>
-        <path id="arcTop" d="M200,200 m-168,0 a168,168 0 1,1 336,0"/>
+        <path id="arcTop" d="M200,200 m-160,0 a160,160 0 1,1 320,0"/>
         <radialGradient id="glow" cx="50%" cy="45%" r="62%">
           <stop offset="0%" stop-color="#c8a15c" stop-opacity=".18"/>
           <stop offset="100%" stop-color="#c8a15c" stop-opacity="0"/>
@@ -688,12 +754,12 @@
       </defs>
 
       <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
-      <circle cx="200" cy="200" r="176" fill="none" stroke="#c8a15c" stroke-width="8"
-              stroke-dasharray="2 10" opacity=".5"/>
-      <circle cx="200" cy="200" r="158" fill="none" stroke="#c8a15c" stroke-width="1" opacity=".55"/>
-      <circle cx="200" cy="200" r="126" fill="none" stroke="#c8a15c" stroke-width="1" opacity=".32"/>
+      <circle cx="200" cy="200" r="182" fill="none" stroke="#c8a15c" stroke-width="6"
+              stroke-dasharray="2 12" opacity=".34"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#c8a15c" stroke-width="1" opacity=".5"/>
+      <circle cx="200" cy="200" r="120" fill="none" stroke="#c8a15c" stroke-width="1" opacity=".28"/>
 
-      <text fill="#c8a15c" font-size="12" letter-spacing="7" opacity=".8"
+      <text fill="#c8a15c" font-size="10.5" letter-spacing="4.5" opacity=".95"
             font-family="Cinzel, Georgia, serif">
         <textPath href="#arcTop" startOffset="50%" text-anchor="middle">WARHAMMER · 40.000 · ORDO RATIONIS ·</textPath>
       </text>
@@ -781,8 +847,8 @@
       <p class="kicker"><span class="n">02</span> El dato canónico</p>
       <h2>Lo único que esta guía puede afirmar con la fuente en la mano</h2>
       <p class="sec-sub">
-        Dos cifras oficiales sostienen toda la guía. Todo lo demás está marcado como
-        pendiente de verificar: la regla es no inventar precios.
+        Dos cifras oficiales sostienen la guía. Todo lo demás son precios observados
+        en minorista, con fecha y fuente: la regla es no inventar precios.
       </p>
     </div>
 
@@ -810,23 +876,103 @@
 
     <div class="legend">
       <span class="badge badge-canon">Canónico · con fuente oficial</span>
+      <span class="badge badge-obs">Observado · minorista, 04-12-2026</span>
       <span class="badge badge-pending">Pendiente · verificar antes de comprar</span>
     </div>
 
     <div class="rigor">
       <strong>Nota de rigor:</strong> 61,50 € y $177 están en monedas distintas.
       Esta guía no los suma ni aplica tipos de cambio: cada cifra se cita como la
-      publica la tienda oficial. Los precios de pinturas, códices, dados, pinceles,
-      tiendas locales y mantenimiento quedan pendientes de verificar.
+      publica la tienda oficial. Los precios de pinturas, códices, dados y pinceles
+      no son oficiales: se recogen como observados en minorista en la sección 03.
     </div>
   </div>
 </section>
 
-<!-- ===================== 03 · QUÉ REGALAR ===================== -->
+<!-- ===================== 03 · PRECIOS OBSERVADOS ===================== -->
+<section class="sec" id="precios-reales">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="n">03</span> Precios observados</p>
+      <h2>Lo que cuesta de verdad en las tiendas</h2>
+      <p class="sec-sub">
+        49 productos con precio: 48 de cuatro minoristas y el dato oficial de Games
+        Workshop. La captura es del 4 de diciembre de 2026: el PVP y el descuento son
+        los que publica cada tienda, sin estimaciones.
+      </p>
+    </div>
+
+    <div class="stat-row" id="stats">
+      <div class="stat"><span class="k">Productos</span><span class="v" data-stat="total">—</span><span class="s">con precio en la base</span></div>
+      <div class="stat"><span class="k">Con descuento</span><span class="v" data-stat="desc">—</span><span class="s">sobre su PVP</span></div>
+      <div class="stat"><span class="k">Descuento medio</span><span class="v" data-stat="medio">—</span><span class="s">en los productos rebajados</span></div>
+      <div class="stat"><span class="k">Figura más barata</span><span class="v" data-stat="min">—</span><span class="s">sin contar accesorios</span></div>
+    </div>
+
+    <div class="table-tools">
+      <input type="search" id="tabla-q" placeholder="Buscar producto…" aria-label="Buscar en la tabla">
+      <select id="tabla-tipo" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option></select>
+      <select id="tabla-faccion" aria-label="Filtrar por facción"><option value="">Todas las facciones</option></select>
+      <label class="switch"><input type="checkbox" id="tabla-oferta"> Solo con descuento</label>
+    </div>
+
+    <div class="table-wrap">
+      <table class="precios">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Facción</th>
+            <th>Tipo</th>
+            <th>PVP</th>
+            <th>Precio</th>
+            <th>−%</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body">
+          <tr><td colspan="7" style="padding:18px;color:#6e6557;">Cargando datos…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note" id="tabla-count"></p>
+
+    <div class="stores">
+      <div class="store">
+        <span class="s-name">Goblin Trader</span>
+        <span class="s-n">48 productos · 40k</span>
+        <p>La única tienda con catálogo amplio de Warhammer 40.000. Descuentos del 15 % sobre PVP en casi todo.</p>
+      </div>
+      <div class="store">
+        <span class="s-name">Atlántica Juegos</span>
+        <span class="s-n">12 productos · otras líneas</span>
+        <p>Preventas de Age of Sigmar, Blood Bowl y Tomb Kings. Sin 40k en la muestra.</p>
+      </div>
+      <div class="store">
+        <span class="s-name">Otra Partida 10</span>
+        <span class="s-n">30 productos · pintura</span>
+        <p>Pinturas de 3,30 € a 4,20 €, pinceles desde 3,90 € y barnices. El coste invisible del hobby.</p>
+      </div>
+      <div class="store err">
+        <span class="s-name">Kingdom Wargames</span>
+        <span class="s-n">0 productos · error</span>
+        <p>El servidor rechazó la conexión en las 33 URLs recorridas. Se documenta el fallo en vez de inventar datos.</p>
+      </div>
+    </div>
+
+    <div class="rigor">
+      <strong>Cómo se obtuvieron:</strong> scraping propio de las fichas públicas de cada tienda
+      (precio actual, precio original y disponibilidad), más el dato oficial de Games Workshop.
+      Los precios de minorista cambian: la fecha de captura es el 04-12-2026 y el margen de error,
+      el de cualquier escaparate.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · QUÉ REGALAR ===================== -->
 <section class="sec" id="regalar">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="n">03</span> Si no sabes nada</p>
+      <p class="kicker"><span class="n">04</span> Si no sabes nada</p>
       <h2>Tres decisiones, ningún arrepentimiento</h2>
       <p class="sec-sub">
         El error más caro no es comprar mal una caja: es comprar la caja equivocada
@@ -851,6 +997,7 @@
           Incluye lo mínimo para empezar a montar, pintar y jugar. Es el coste oficial
           más bajo y el regalo por defecto cuando no sabes qué facción le gusta.
         </p>
+        <p class="shop">En tienda: Pack de Mando SM 24,65 € · Capitán Escudo 30,60 €</p>
         <p class="src">Fuente: Games Workshop / Warhammer.com</p>
       </article>
 
@@ -863,29 +1010,31 @@
           Una caja de ejército completo: se despliega y se juega. Solo tiene sentido si
           la persona sabe qué facción quiere; si no, es dinero comprometido a ciegas.
         </p>
-        <p class="src">Fuente: Games Workshop / Warhammer.com</p>
+        <p class="shop">En tienda: Patrulla Adeptus Custodes 118,15 € (PVP 139,00 €)</p>
+        <p class="src">Fuente: Games Workshop ($177) · Goblin Trader (patrulla, 118,15 €)</p>
       </article>
 
       <article class="gift" data-tags="juego">
-        <span class="badge badge-pending">Pendiente de verificar</span>
-        <h3>Set de pinturas básico</h3>
-        <div class="price-tag">Precio por confirmar <small>Dato no oficial</small></div>
+        <span class="badge badge-obs">Observado · 04-12-2026</span>
+        <h3>Set de pinturas y pinceles</h3>
+        <div class="price-tag">Desde 3,30 € <small>Bote de 18 ml · pinceles desde 3,90 €</small></div>
         <p class="for">Para quien ya tiene miniaturas montadas.</p>
         <p class="why">
           Útil solo si hay miniaturas que pintar. No regales pinturas antes de tener
           miniaturas: se secan, se duplican y acaban siendo gasto innecesario.
         </p>
-        <p class="src">Precio pendiente de verificar en la tienda oficial</p>
+        <p class="shop">En tienda: set de pinceles 11,15 € · barniz 14,10 €</p>
+        <p class="src">Fuente: Otra Partida 10 · 04-12-2026</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===================== 04 · AHORRAR ===================== -->
+<!-- ===================== 05 · AHORRAR ===================== -->
 <section class="sec sec-alt" id="ahorrar">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="n">04</span> Doctrina de ahorro</p>
+      <p class="kicker"><span class="n">05</span> Doctrina de ahorro</p>
       <h2>Tres reglas que evitan el gasto tonto</h2>
       <p class="sec-sub">
         No hace falta ser un experto para ahorrar: hace falta comprar en el orden correcto.
@@ -899,7 +1048,8 @@
         <p>
           Las cajas de inicio suelen tener mejor relación calidad-precio que comprar
           cada miniatura por separado. Si dudas, compara el precio de la caja con la
-          suma de sus piezas sueltas.
+          suma de sus piezas sueltas. En la muestra, una Battleforce de 206 € se queda
+          en 175,10 €: 30,90 € menos.
         </p>
         <span class="tag">Regla de oro del hobby</span>
       </div>
@@ -911,9 +1061,10 @@
         <h3>Distribuidores autorizados y tiendas locales</h3>
         <p>
           Algunos establecimientos ofrecen promociones que la tienda oficial no tiene.
-          Verifica siempre el precio final y que el vendedor sea autorizado.
+          Verifica siempre el precio final y que el vendedor sea autorizado. En los
+          datos recogidos, el descuento medio sobre PVP es del 15 %.
         </p>
-        <span class="tag">Precio pendiente de verificar</span>
+        <span class="tag">Observado: −15 % medio · 38 de 49 productos</span>
       </div>
     </div>
 
@@ -923,7 +1074,8 @@
         <h3>Ninguna pintura sin miniatura</h3>
         <p>
           Compra solo los colores del ejército que ya tienes montado. Evita gastar en
-          botes que quizá no abras y en duplicados que se secan antes de usarse.
+          botes que quizá no abras y en duplicados que se secan antes de usarse:
+          un bote de 18 ml cuesta 3,30 € y un set de tres pinceles, 11,15 €.
         </p>
         <span class="tag">El error más común del principiante</span>
       </div>
@@ -931,11 +1083,11 @@
   </div>
 </section>
 
-<!-- ===================== 05 · PROTOCOLO ===================== -->
+<!-- ===================== 06 · PROTOCOLO ===================== -->
 <section class="sec" id="checklist">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="n">05</span> Protocolo de verificación</p>
+      <p class="kicker"><span class="n">06</span> Protocolo de verificación</p>
       <h2>Cinco comprobaciones antes de pasar por caja</h2>
       <p class="sec-sub">
         Marca cada punto. El progreso se guarda en este navegador y puedes copiar
@@ -1022,48 +1174,58 @@
 <section class="sec sec-alt" id="presupuesto">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="n">06</span> Calculadora de entrada</p>
-      <h2>¿Cuánto cuesta entrar?</h2>
+      <p class="kicker"><span class="n">07</span> Del precio al presupuesto</p>
+      <h2>Suma tu entrada en un minuto</h2>
       <p class="sec-sub">
-        Elige el punto de partida. Solo se usan las dos cifras oficiales: no hay
-        estimaciones inventadas.
+        Marca lo que te llevarías. Los euros y los dólares se suman por separado:
+        la guía no convierte monedas.
       </p>
     </div>
 
     <div class="calc">
       <div class="calc-options">
         <label class="opt">
-          <input type="radio" name="presupuesto" value="set" checked>
+          <input type="checkbox" name="presupuesto" value="set" checked>
           <span class="opt-inner">
             <span class="opt-title">Set de Iniciación</span>
             <span class="opt-price">61,50 €</span>
-            <span class="opt-desc">La puerta de entrada más barata.</span>
+            <span class="opt-desc">Oficial · la puerta de entrada más barata.</span>
           </span>
         </label>
 
         <label class="opt">
-          <input type="radio" name="presupuesto" value="combat">
+          <input type="checkbox" name="presupuesto" value="mando">
+          <span class="opt-inner">
+            <span class="opt-title">Pack de Mando Space Marines</span>
+            <span class="opt-price">24,65 €</span>
+            <span class="opt-desc">Observado · PVP 29,00 €.</span>
+          </span>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" name="presupuesto" value="patrulla">
+          <span class="opt-inner">
+            <span class="opt-title">Patrulla Adeptus Custodes</span>
+            <span class="opt-price">118,15 €</span>
+            <span class="opt-desc">Observado · PVP 139,00 €.</span>
+          </span>
+        </label>
+
+        <label class="opt">
+          <input type="checkbox" name="presupuesto" value="combat">
           <span class="opt-inner">
             <span class="opt-title">Caja Combat Patrol</span>
             <span class="opt-price">$177</span>
-            <span class="opt-desc">Ejército completo, listo para jugar.</span>
-          </span>
-        </label>
-
-        <label class="opt">
-          <input type="radio" name="presupuesto" value="both">
-          <span class="opt-inner">
-            <span class="opt-title">Ambos</span>
-            <span class="opt-price">61,50 € + $177</span>
-            <span class="opt-desc">Entrada y ejército: dos compras, dos monedas.</span>
+            <span class="opt-desc">Oficial · ejército completo listo para jugar.</span>
           </span>
         </label>
       </div>
 
       <div class="calc-result" aria-live="polite">
-        <span class="calc-label">Coste estimado de entrada</span>
+        <span class="calc-label">Coste estimado</span>
         <div class="calc-total" id="js-total"></div>
         <p class="calc-note" id="js-total-note"></p>
+        <a class="btn" href="simulador_costes.html" style="margin-top:18px;align-self:flex-start;">Abrir el simulador completo</a>
       </div>
     </div>
   </div>
@@ -1073,7 +1235,7 @@
 <section class="sec" id="glosario">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="n">07</span> Glosario</p>
+      <p class="kicker"><span class="n">08</span> Glosario</p>
       <h2>Las palabras que vas a oír en la tienda</h2>
       <p class="sec-sub">
         Vocabulario mínimo para no comprar a ciegas ni confundir una caja con un ejército.
@@ -1105,6 +1267,18 @@
         <dt>Códice</dt>
         <dd>Libro con reglas y trasfondo de un ejército. Su precio queda pendiente de verificar.</dd>
       </div>
+      <div>
+        <dt>PVP</dt>
+        <dd>Precio de venta al público recomendado: el «precio original» que aparece tachado en las ofertas.</dd>
+      </div>
+      <div>
+        <dt>Battleforce</dt>
+        <dd>Caja de ejército de gran tamaño, con varias unidades y descuento sobre el PVP.</dd>
+      </div>
+      <div>
+        <dt>Patrulla</dt>
+        <dd>Caja de ejército compacta (formato Combat Patrol) pensada para partidas rápidas.</dd>
+      </div>
     </dl>
   </div>
 </section>
@@ -1113,7 +1287,7 @@
 <section class="sec sec-alt" id="fuentes">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="n">08</span> Fuentes y límites</p>
+      <p class="kicker"><span class="n">09</span> Fuentes y límites</p>
       <h2>Lo que esta guía sabe y lo que no</h2>
       <p class="sec-sub">
         Un producto de comunicación científica se mide por lo que puede demostrar.
@@ -1128,23 +1302,37 @@
            Origen del Set de Iniciación (~61,50 €) y de la Caja Combat Patrol ($177).</p>
       </div>
       <div class="source">
-        <span class="mk">PENDIENTE</span>
-        <p>Precios de set de pinturas, códices, dados, pinceles y otros accesorios.</p>
+        <span class="mk">OBSERVADO</span>
+        <p><strong>Goblin Trader</strong> · 48 productos de 40k con precio y PVP.
+           Descuento medio del 15 %; el mayor ahorro de la muestra, 30,90 € en una Battleforce.</p>
+      </div>
+      <div class="source">
+        <span class="mk">OBSERVADO</span>
+        <p><strong>Otra Partida 10</strong> · 30 productos de pintura y herramientas:
+           botes desde 3,30 €, pinceles desde 3,90 €, barnices desde 14,10 €.</p>
+      </div>
+      <div class="source">
+        <span class="mk">OBSERVADO</span>
+        <p><strong>Atlántica Juegos</strong> · 12 productos en preventa, pero de otras líneas
+           (Age of Sigmar, Blood Bowl, Tomb Kings). No aporta precios de 40k.</p>
+      </div>
+      <div class="source">
+        <span class="mk">SIN DATOS</span>
+        <p><strong>Kingdom Wargames</strong> · 33 URLs recorridas, 0 productos:
+           el servidor rechazó la conexión. Se documenta el fallo, no se rellena el hueco.</p>
       </div>
       <div class="source">
         <span class="mk">PENDIENTE</span>
-        <p>Precios de tiendas locales y descuentos de distribuidores autorizados.</p>
-      </div>
-      <div class="source">
-        <span class="mk">PENDIENTE</span>
-        <p>Coste de mantenimiento a largo plazo: pinturas, herramientas y expansiones.</p>
+        <p>Precios oficiales de Games Workshop para accesorios (pinturas, dados, pinceles),
+           coste de mantenimiento a largo plazo y variación de stock entre tiendas.</p>
       </div>
     </div>
 
     <div class="disclaimer">
-      ESTA GUÍA NO INVENTA PRECIOS. Cualquier dato que no sea el dato canónico
-      (Set de Iniciación ~61,50 € · Combat Patrol $177) debe confirmarse antes de
-      comprar, directamente en la tienda oficial de Games Workshop.
+      ESTA GUÍA NO INVENTA PRECIOS. El dato canónico es el oficial
+      (Set de Iniciación ~61,50 € · Combat Patrol $177); el resto son precios de
+      minorista capturados el 04-12-2026, sujetos a cambio y a disponibilidad.
+      Antes de comprar, verifica en la tienda oficial o en un distribuidor autorizado.
     </div>
   </div>
 </section>
@@ -1293,36 +1481,177 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* ---------------- Calculadora ---------------- */
+  /* ---------------- Suma rápida ---------------- */
   var totalEl = document.getElementById('js-total');
   var noteEl = document.getElementById('js-total-note');
-  var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="presupuesto"]'));
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[name="presupuesto"]'));
 
-  var COPY = {
-    set: 'Coste oficial de entrada más bajo. Incluye lo mínimo para montar, pintar y jugar.',
-    combat: 'Precio en dólares según la tienda oficial. Verifica el precio local antes de comprar.',
-    both: 'Dos monedas distintas: la guía no convierte ni suma euros con dólares.'
+  var PRECIOS = {
+    set:      { eur: 61.50,  usd: 0 },
+    mando:    { eur: 24.65,  usd: 0 },
+    patrulla: { eur: 118.15, usd: 0 },
+    combat:   { eur: 0,      usd: 177 }
   };
 
+  var nf = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+
   function updateBudget() {
-    var picked = document.querySelector('input[name="presupuesto"]:checked');
-    if (!picked || !totalEl) return;
+    if (!totalEl) return;
 
-    var value = picked.value;
+    var eur = 0, usd = 0, n = 0;
+
+    boxes.forEach(function (b) {
+      if (!b.checked) return;
+      n++;
+      var p = PRECIOS[b.value];
+      if (!p) return;
+      eur += p.eur;
+      usd += p.usd;
+    });
+
     var parts = [];
+    if (eur > 0) parts.push('<span class="amount">' + nf.format(eur) + '</span>');
+    if (usd > 0) parts.push('<span class="amount">$' + usd + '</span>');
 
-    if (value === 'set' || value === 'both') parts.push('<span class="amount">61,50 €</span>');
-    if (value === 'combat' || value === 'both') parts.push('<span class="amount">$177</span>');
+    totalEl.innerHTML = parts.length
+      ? parts.join('<span class="plus">+</span>')
+      : '<span class="amount">0,00 €</span>';
 
-    totalEl.innerHTML = parts.join('<span class="plus">+</span>');
-    if (noteEl) noteEl.textContent = COPY[value];
+    if (noteEl) {
+      if (!n) {
+        noteEl.textContent = 'No has seleccionado nada todavía.';
+      } else if (eur > 0 && usd > 0) {
+        noteEl.textContent = 'Dos monedas distintas: se muestran por separado, sin convertir.';
+      } else if (usd > 0) {
+        noteEl.textContent = 'Precio oficial en dólares. Verifica el precio local antes de comprar.';
+      } else {
+        noteEl.textContent = 'Mezcla de precio oficial y precios observados en minorista.';
+      }
+    }
   }
 
-  radios.forEach(function (radio) {
-    radio.addEventListener('change', updateBudget);
+  boxes.forEach(function (b) { b.addEventListener('change', updateBudget); });
+  updateBudget();
+});
+</script>
+
+<script src="datos_precios.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var D = window.WH40K;
+  var tbody = document.getElementById('tabla-body');
+
+  if (!D || !tbody) {
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="7" style="padding:18px;color:#d08a63;">' +
+        'No se pudo cargar datos_precios.js: deja el archivo junto a esta guía.</td></tr>';
+    }
+    return;
+  }
+
+  var TIPOS = {
+    caja: 'Caja', patrulla: 'Patrulla', tematica: 'Caja temática',
+    personaje: 'Personaje', escuadra: 'Escuadra', vehiculo: 'Vehículo',
+    dreadnought: 'Dreadnought', libro: 'Libro', dados: 'Dados', accesorio: 'Accesorio'
+  };
+
+  var prods = D.productos;
+  var nf = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+  function money(n) { return nf.format(n); }
+  function off(p) { return (p.pvp && p.pvp > p.precio) ? Math.round((1 - p.precio / p.pvp) * 100) : 0; }
+
+  /* ---------- estadísticas ---------- */
+  var conDesc = prods.filter(function (p) { return off(p) > 0; });
+  var media = conDesc.length
+    ? Math.round(conDesc.reduce(function (s, p) { return s + off(p); }, 0) / conDesc.length)
+    : 0;
+
+  var FIG = ['caja', 'patrulla', 'personaje', 'escuadra', 'vehiculo', 'dreadnought'];
+  var figuras = prods.filter(function (p) { return FIG.indexOf(p.tipo) !== -1; });
+  var barata = figuras.reduce(function (a, b) { return b.precio < a.precio ? b : a; }, figuras[0]);
+
+  function setStat(name, value) {
+    var el = document.querySelector('[data-stat="' + name + '"]');
+    if (el) el.textContent = value;
+  }
+
+  setStat('total', prods.length);
+  setStat('desc', conDesc.length);
+  setStat('medio', '−' + media + ' %');
+  setStat('min', barata ? money(barata.precio) : '—');
+
+  /* ---------- filtros ---------- */
+  var tipoSel = document.getElementById('tabla-tipo');
+  var facSel = document.getElementById('tabla-faccion');
+  var qInput = document.getElementById('tabla-q');
+  var oferta = document.getElementById('tabla-oferta');
+  var countEl = document.getElementById('tabla-count');
+
+  Object.keys(TIPOS).forEach(function (t) {
+    if (!prods.some(function (p) { return p.tipo === t; })) return;
+    var o = document.createElement('option');
+    o.value = t;
+    o.textContent = TIPOS[t];
+    tipoSel.appendChild(o);
   });
 
-  updateBudget();
+  var facs = [];
+  prods.forEach(function (p) {
+    if (p.faccion !== 'Neutral' && facs.indexOf(p.faccion) === -1) facs.push(p.faccion);
+  });
+  facs.sort().forEach(function (f) {
+    var o = document.createElement('option');
+    o.value = f;
+    o.textContent = f;
+    facSel.appendChild(o);
+  });
+
+  function render() {
+    var q = (qInput.value || '').trim().toLowerCase();
+    var ft = tipoSel.value;
+    var ff = facSel.value;
+
+    var list = prods.filter(function (p) {
+      if (ft && p.tipo !== ft) return false;
+      if (ff && p.faccion !== ff) return false;
+      if (oferta.checked && off(p) === 0) return false;
+      if (q && p.nombre.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    var html = list.map(function (p) {
+      var o = off(p);
+      var estado = p.estado === 'Agotado'
+        ? '<span class="pill out">Agotado</span>'
+        : (p.estado === 'Oficial' ? '<span class="pill official">Oficial</span>' : '<span class="pill">Disponible</span>');
+
+      return '<tr>' +
+        '<td class="name">' + p.nombre + '</td>' +
+        '<td>' + p.faccion + '</td>' +
+        '<td>' + (TIPOS[p.tipo] || p.tipo) + '</td>' +
+        '<td class="old">' + (p.pvp ? money(p.pvp) : '—') + '</td>' +
+        '<td class="price">' + money(p.precio) + '</td>' +
+        '<td>' + (o ? '<span class="pill off">−' + o + ' %</span>' : '<span class="pill">—</span>') + '</td>' +
+        '<td>' + estado + '</td>' +
+      '</tr>';
+    }).join('');
+
+    tbody.innerHTML = html || '<tr><td colspan="7" style="padding:18px;color:#6e6557;">Ningún producto coincide con el filtro.</td></tr>';
+
+    if (countEl) {
+      countEl.textContent = 'Mostrando ' + list.length + ' de ' + prods.length +
+        ' productos · 04-12-2026 · precios de minorista, sujetos a cambio';
+    }
+  }
+
+  qInput.addEventListener('input', render);
+  tipoSel.addEventListener('change', render);
+  facSel.addEventListener('change', render);
+  oferta.addEventListener('change', render);
+
+  render();
 });
 </script>
 

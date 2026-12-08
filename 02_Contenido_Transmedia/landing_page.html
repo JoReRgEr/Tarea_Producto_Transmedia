@@ -1,166 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Warhammer 40k: Tu mundo te espera</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warhammer 40.000 · El coste de entrar al hobby</title>
+<meta name="description" content="Producto transmedia sobre Warhammer 40.000 y el coste de iniciación: guía de compras, simulador de presupuesto y datos reales de minoristas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #0b0c0f;
-    --panel: #14161a;
-    --accent: #c5a45e;
-    --accent-hover: #e0c48c;
-    --text: #e8e8e8;
-    --muted: #9aa0a6;
-    --border: #2a2d33;
+  :root{
+    --bg:#08080a; --panel:#111113; --panel-2:#16161a;
+    --line:#2a2620; --line-2:#3d362b;
+    --gold:#c8a15c; --gold-2:#e8cf9a;
+    --blood:#8e1f1f; --blood-2:#b6302a;
+    --bone:#e9dfc9; --ash:#a89e8b; --dim:#6e6557;
+    --font-display:'Cinzel',Georgia,'Times New Roman',serif;
+    --font-body:'EB Garamond',Georgia,'Times New Roman',serif;
+    --font-mono:'Share Tech Mono','Courier New',monospace;
+    --max:1180px; --pad:clamp(18px,4vw,40px);
   }
-  body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:90px;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 50% -12%, rgba(142,31,31,.22), transparent 62%),
+      radial-gradient(900px 560px at 92% 14%, rgba(200,161,92,.07), transparent 60%),
+      var(--bg);
+    color:var(--bone);font-family:var(--font-body);font-size:19px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 40px 20px;
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
   }
-  header {
-    text-align: center;
-    padding: 60px 0 30px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 40px;
+  ::selection{background:var(--gold);color:#0b0906;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.08;margin:0;}
+  a{color:var(--gold-2);text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);}
+
+  /* barra */
+  .topbar{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:12px var(--pad);background:rgba(8,8,10,.84);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
   }
-  h1 {
-    font-size: 2.5rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+  .brand svg{width:20px;height:20px;}
+  .nav{display:flex;gap:22px;}
+  .nav a{font-family:var(--font-display);font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ash);padding:4px 0;border-bottom:1px solid transparent;}
+  .nav a:hover{color:var(--bone);border-color:var(--gold);}
+  @media (max-width:820px){.nav{display:none;}}
+
+  /* hero */
+  .hero{
+    position:relative;z-index:2;max-width:var(--max);margin:0 auto;
+    padding:clamp(52px,8vw,96px) var(--pad) clamp(46px,6vw,80px);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center;
   }
-  .subtitle {
-    color: var(--muted);
-    font-size: 1rem;
+  @media (max-width:960px){.hero{grid-template-columns:1fr;}}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash);margin:0 0 20px;}
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--gold);opacity:.7;}
+  .hero h1{font-size:clamp(2.2rem,5.4vw,3.8rem);letter-spacing:.05em;text-transform:uppercase;}
+  .hero h1 span{display:block;color:var(--gold);-webkit-text-stroke:1.2px rgba(232,207,154,.9);}
+  @supports (-webkit-text-stroke:1px #000){.hero h1 span{color:transparent;}}
+  .hero .lede{max-width:56ch;color:var(--ash);margin:20px 0 0;font-size:1.1rem;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:14px 24px;
+    border:1px solid var(--gold);color:#0c0a07;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    cursor:pointer;transition:transform .15s ease, box-shadow .2s ease;
   }
-  section {
-    margin-bottom: 40px;
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -12px rgba(200,161,92,.7);}
+  .btn-ghost{background:transparent;color:var(--gold-2);border:1px solid var(--line-2);}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(200,161,92,.06);box-shadow:none;}
+  .btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;}
+
+  .hero-meta{display:flex;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--line);}
+  .hero-meta > div{padding:14px 24px 0 0;margin-right:24px;border-right:1px solid var(--line);}
+  .hero-meta > div:last-child{border-right:0;margin-right:0;}
+  .hero-meta .k{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--dim);}
+  .hero-meta .v{display:block;font-family:var(--font-display);font-size:21px;color:var(--gold-2);}
+
+  .orb{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;display:grid;place-items:center;color:var(--gold);}
+  .orb::before{
+    content:"";position:absolute;inset:-6%;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg, rgba(200,161,92,.13) 0deg 1.1deg, transparent 1.1deg 12deg);
+    -webkit-mask-image:radial-gradient(circle,#000 26%,transparent 71%);
+    mask-image:radial-gradient(circle,#000 26%,transparent 71%);
+    animation:spin 150s linear infinite;
   }
-  h2 {
-    font-size: 1.4rem;
-    color: var(--accent);
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+  .orb svg{width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(200,161,92,.16));}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.orb::before{animation:none;}}
+
+  .hazard{position:relative;z-index:2;height:9px;opacity:.55;
+    background:repeating-linear-gradient(45deg,var(--gold) 0 9px,#0a0a0c 9px 18px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+
+  /* secciones */
+  .sec{position:relative;z-index:2;padding:clamp(54px,7vw,88px) 0;}
+  .sec-head{max-width:780px;margin-bottom:clamp(28px,4vw,44px);}
+  .kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:14px;}
+  .kicker .n{color:var(--dim);}
+  .kicker::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent);}
+  .sec h2{font-size:clamp(1.6rem,3.4vw,2.5rem);margin:16px 0 12px;letter-spacing:.02em;}
+  .sec-sub{color:var(--ash);margin:0;max-width:62ch;}
+
+  /* tarjetas */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .card{
+    position:relative;padding:26px 24px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);transition:border-color .2s ease;
   }
-  p {
-    color: var(--text);
-    margin-bottom: 14px;
-    font-size: 1.05rem;
+  .card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.7;}
+  .card::before{top:-1px;left:-1px;border-right:0;border-bottom:0;}
+  .card::after{bottom:-1px;right:-1px;border-left:0;border-top:0;}
+  .card:hover{border-color:var(--line-2);}
+  .card h3{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;}
+  .card p{margin:0;color:var(--ash);font-size:.96rem;}
+  .card .num{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;color:var(--dim);margin-bottom:12px;}
+
+  /* pergamino */
+  .parchment{
+    position:relative;background:
+      radial-gradient(circle at 18% 12%, rgba(120,88,38,.14), transparent 45%),
+      linear-gradient(180deg,#efe6cf,#e0d3b3);
+    color:#241c10;padding:clamp(26px,4vw,44px);border:1px solid #b9a87e;
+    box-shadow:0 36px 70px -30px rgba(0,0,0,.9), inset 0 0 90px rgba(120,88,38,.22);
   }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 24px;
-    border-radius: 8px;
-  }
-  .dato {
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: var(--accent);
-    margin-top: 10px;
-  }
-  .fuente {
-    font-size: 0.85rem;
-    color: var(--muted);
-    font-style: italic;
-  }
-  .cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 20px;
-  }
-  .btn {
-    display: inline-block;
-    padding: 14px 26px;
-    background: transparent;
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.2s;
-    cursor: pointer;
-  }
-  .btn:hover {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .btn.secondary {
-    border-color: var(--muted);
-    color: var(--muted);
-  }
-  .btn.secondary:hover {
-    background: var(--muted);
-    color: var(--bg);
-  }
-  .note {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: 8px;
-  }
-  footer {
-    text-align: center;
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
+  .parchment::before{content:"";position:absolute;inset:10px;border:1px solid rgba(70,50,20,.35);pointer-events:none;}
+  .parchment h3{font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase;color:#1d160c;margin:0 0 4px;}
+  .parchment .doc{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6b5a3a;display:block;margin-bottom:16px;}
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+  @media (max-width:620px){.prices{grid-template-columns:1fr;}}
+  .price{border:1px solid rgba(70,50,20,.35);padding:18px;background:rgba(255,252,240,.35);}
+  .price .l{display:block;font-family:var(--font-display);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#4b3c22;margin-bottom:8px;}
+  .price .v{display:block;font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.6rem);line-height:1;color:#1b1409;}
+  .price small{display:block;margin-top:8px;color:#5c4a2c;font-size:.85rem;}
+  .parchment .src{margin:20px 0 0;padding-top:14px;border-top:1px solid rgba(70,50,20,.3);
+    font-family:var(--font-mono);font-size:10.5px;color:#5c4a2c;letter-spacing:.05em;}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;}
+  .stat{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:18px;}
+  .stat .k{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);}
+  .stat .v{display:block;font-family:var(--font-display);font-size:1.9rem;color:var(--gold-2);margin-top:8px;line-height:1;}
+  .stat .s{display:block;margin-top:6px;font-size:.82rem;color:var(--dim);}
+
+  .note{margin-top:26px;padding:16px 20px;border:1px solid rgba(208,138,99,.35);
+    background:rgba(142,31,31,.08);color:var(--ash);font-size:.94rem;}
+  .note strong{color:#e5b79b;}
+
+  /* piezas */
+  .piece{display:block;border:1px solid var(--line);padding:26px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    transition:border-color .2s ease, transform .2s ease;}
+  .piece:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .piece .tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+  .piece h3{margin:10px 0 8px;font-size:1.12rem;letter-spacing:.05em;}
+  .piece p{margin:0 0 14px;color:var(--ash);font-size:.94rem;}
+  .piece .go{font-family:var(--font-display);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);}
+
+  .foot{position:relative;z-index:2;border-top:1px solid var(--line);padding:32px 0 46px;margin-top:20px;}
+  .foot p{margin:8px 0 0;color:var(--dim);font-size:.85rem;max-width:70ch;}
+  .foot b{font-family:var(--font-display);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1>Warhammer 40k: Tu mundo te espera</h1>
-    <div class="subtitle">Descubre el universo, el hobby y el coste real de iniciarte</div>
-  </header>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/>
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+    </svg>
+    <span>Warhammer 40.000</span>
+  </div>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#universo">Universo</a>
+    <a href="#precio">Precio</a>
+    <a href="#datos">Datos</a>
+    <a href="#piezas">Piezas</a>
+  </nav>
+</header>
 
-  <section>
-    <h2>Bienvenido al futuro oscuro</h2>
-    <p>Warhammer 40.000 es un universo de ciencia ficción oscura donde la humanidad lucha por sobrevivir en una galaxia en guerra eterna. Coleccionas miniaturas, las pintas con tus propias manos y las usas para disputar batallas estratégicas sobre una mesa de juego.</p>
-    <p>No necesitas experiencia previa. Solo necesitas una caja de inicio, algo de pintura y ganas de sumergirte en uno de los hobbies más creativos y comunitarios del mundo.</p>
-    <p>Esta landing page te explica qué es Warhammer 40k, cuánto cuesta empezar oficialmente y hacia dónde puedes ir después: calcular tu presupuesto personalizado o descargar una guía de ahorro antes de comprar.</p>
-  </section>
-
-  <section>
-    <h2>Cuánto cuesta empezar (dato oficial)</h2>
-    <div class="panel">
-      <div class="dato">Set de Iniciación: ~61,50 €</div>
-      <div class="dato">Caja Combat Patrol (ejército completo): $177</div>
-      <div class="fuente">Fuente: Games Workshop / Warhammer.com (tienda oficial). Precios sujetos a cambios; verifica en la tienda antes de comprar.</div>
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="eyebrow">Producto transmedia · Comunicación en Ciencia de Datos</p>
+    <h1>El futuro oscuro<span>tiene precio</span></h1>
+    <p class="lede">
+      Warhammer 40.000 es un hobby de miniaturas que se paga tres veces: al comprar,
+      al pintar y al ampliar. Esta es la guía que separa lo que cuesta de lo que te
+      quieren vender.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="Guia_Compras_Warhammer40k.html">Abrir la guía</a>
+      <a class="btn btn-ghost" href="simulador_costes.html">Simular mi presupuesto</a>
     </div>
-  </section>
-
-  <section>
-    <h2>Sigue explorando</h2>
-    <p>¿Ya tienes una idea de lo que buscas? Elige el siguiente paso según tu perfil:</p>
-    <div class="cta">
-      <a href="#" class="btn">Simulador de costes</a>
-      <a href="#" class="btn secondary">Guía de ahorro (PDF)</a>
+    <div class="hero-meta">
+      <div><span class="k">Entrada oficial</span><span class="v">61,50 €</span></div>
+      <div><span class="k">Ejército completo</span><span class="v">$177</span></div>
+      <div><span class="k">Descuento medio</span><span class="v">−15 %</span></div>
     </div>
-    <p class="note">Los enlaces son placeholders y apuntan a las demás piezas del producto transmedia.</p>
-  </section>
+  </div>
 
-  <footer>
-    Producto transmedia escolar · Warhammer 40k y el coste de iniciación · Fuente: Games Workshop / Warhammer.com
-  </footer>
-</div>
+  <div class="orb" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <path id="arcTop" d="M200,200 m-160,0 a160,160 0 1,1 320,0"/>
+        <radialGradient id="glow" cx="50%" cy="45%" r="62%">
+          <stop offset="0%" stop-color="#c8a15c" stop-opacity=".18"/>
+          <stop offset="100%" stop-color="#c8a15c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+      <circle cx="200" cy="200" r="182" fill="none" stroke="#c8a15c" stroke-width="6" stroke-dasharray="2 12" opacity=".34"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#c8a15c" stroke-width="1" opacity=".5"/>
+      <circle cx="200" cy="200" r="120" fill="none" stroke="#c8a15c" stroke-width="1" opacity=".28"/>
+      <text fill="#c8a15c" font-size="10.5" letter-spacing="4.5" opacity=".95" font-family="Cinzel, Georgia, serif">
+        <textPath href="#arcTop" startOffset="50%" text-anchor="middle">WARHAMMER · 40.000 · ORDO RATIONIS ·</textPath>
+      </text>
+      <g transform="translate(200,206)" fill="none" stroke="#c8a15c" stroke-width="2" stroke-linejoin="round" opacity=".95">
+        <path d="M-46,-10 C-46,-46 -24,-64 0,-64 C24,-64 46,-46 46,-10
+                 C46,12 37,26 26,33 L26,45 C26,51 22,55 16,55 L-16,55
+                 C-22,55 -26,51 -26,45 L-26,33 C-37,26 -46,12 -46,-10 Z"/>
+        <circle cx="-18" cy="-8" r="10" fill="#c8a15c" stroke="none"/>
+        <circle cx="18" cy="-8" r="10" fill="#c8a15c" stroke="none"/>
+        <path d="M0,8 L-5,18 L5,18 Z" fill="#c8a15c" stroke="none"/>
+        <path d="M-10,33 L-10,52 M0,33 L0,52 M10,33 L10,52" stroke-width="1.4" opacity=".8"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<!-- UNIVERSO -->
+<section class="sec" id="universo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="n">01</span> El universo</p>
+      <h2>Un milenio de guerra, una caja de miniaturas</h2>
+      <p class="sec-sub">
+        Nació en 1987 en Games Workshop. Su historia transcurre en el milenio 41: un
+        imperio teocrático, en guerra permanente, donde todo se paga con almas y munición.
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="num">I</span>
+        <h3>Montar</h3>
+        <p>Cortar, limpiar y pegar plástico. La primera hora del hobby y la que nadie te cuenta en la caja.</p>
+      </article>
+      <article class="card">
+        <span class="num">II</span>
+        <h3>Pintar</h3>
+        <p>Imprimación, capas, luces y barniz. Un bote cuesta 3,30 €; el ejército entero, bastante más.</p>
+      </article>
+      <article class="card">
+        <span class="num">III</span>
+        <h3>Jugar</h3>
+        <p>Desplegar, medir, tirar dados. El reglamento es gratis; el ejército que lo usa, no.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIO -->
+<section class="sec" id="precio" style="background:linear-gradient(180deg,rgba(255,255,255,.012),rgba(0,0,0,0));">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="n">02</span> El dato canónico</p>
+      <h2>Lo único que se puede afirmar sin verificar</h2>
+      <p class="sec-sub">
+        Dos precios oficiales de Games Workshop sostienen todo el producto. El resto
+        son datos de minorista, con fecha y fuente.
+      </p>
+    </div>
+
+    <div class="parchment">
+      <span class="doc">Informe de adquisición · Nº 001 · Games Workshop</span>
+      <h3>Coste de entrada</h3>
+      <div class="prices">
+        <div class="price">
+          <span class="l">Set de Iniciación</span>
+          <span class="v">61,50 €</span>
+          <small>Coste oficial de entrada más bajo.</small>
+        </div>
+        <div class="price">
+          <span class="l">Caja Combat Patrol</span>
+          <span class="v">$177</span>
+          <small>Ejército completo listo para jugar.</small>
+        </div>
+      </div>
+      <p class="src">Fuente: Games Workshop / Warhammer.com (tienda oficial).</p>
+    </div>
+
+    <div class="note">
+      <strong>Ojo con las monedas:</strong> 61,50 € y $177 no se suman. Y el precio de
+      un minorista no es el precio oficial: es una oferta con fecha de caducidad.
+    </div>
+  </div>
+</section>
+
+<!-- DATOS -->
+<section class="sec" id="datos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="n">03</span> Los datos</p>
+      <h2>Lo que encontramos en cuatro tiendas</h2>
+      <p class="sec-sub">
+        Scraping propio el 4 de diciembre de 2026. Precios, PVP y disponibilidad tal
+        como los publica cada tienda; los fallos también se documentan.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="k">Productos con precio</span><span class="v">49</span><span class="s">4 tiendas consultadas</span></div>
+      <div class="stat"><span class="k">Con descuento</span><span class="v">38</span><span class="s">sobre su PVP</span></div>
+      <div class="stat"><span class="k">Descuento medio</span><span class="v">−15 %</span><span class="s">en los rebajados</span></div>
+      <div class="stat"><span class="k">Figura más barata</span><span class="v">24,65 €</span><span class="s">Pack de Mando Space Marines</span></div>
+    </div>
+
+    <div class="note">
+      <strong>Transparencia:</strong> Kingdom Wargames rechazó la conexión en las 33 URLs
+      recorridas y no aportó ni un precio. Preferimos un hueco visible a un dato inventado.
+    </div>
+  </div>
+</section>
+
+<!-- PIEZAS -->
+<section class="sec" id="piezas" style="background:linear-gradient(180deg,rgba(255,255,255,.012),rgba(0,0,0,0));">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="n">04</span> Las piezas</p>
+      <h2>Tres puertas de entrada al mismo mundo</h2>
+      <p class="sec-sub">
+        Cada pieza responde a una audiencia distinta y aporta algo que las otras no.
+        Si dos dijeran lo mismo, una sobraría.
+      </p>
+    </div>
+
+    <div class="grid">
+      <a class="piece" href="Guia_Compras_Warhammer40k.html">
+        <span class="tag">Pieza 01 · Comprador no experto</span>
+        <h3>Guía de compras inteligentes</h3>
+        <p>Qué regalar, qué evitar y qué verificar antes de pagar. Con la tabla de precios reales.</p>
+        <span class="go">Abrir la guía →</span>
+      </a>
+
+      <a class="piece" href="simulador_costes.html">
+        <span class="tag">Pieza 02 · Jugador que compara</span>
+        <h3>Simulador de costes</h3>
+        <p>Elige tipo de figura, facción, pinturas y herramientas. El presupuesto se calcula solo.</p>
+        <span class="go">Abrir el simulador →</span>
+      </a>
+
+      <a class="piece" href="Guion%20Reel%2045s%20-%20Warhammer%2040K.md">
+        <span class="tag">Pieza 03 · Público de paso</span>
+        <h3>Reel de 45 segundos</h3>
+        <p>El gancho: el precio real de entrar al hobby en menos de un minuto de vídeo.</p>
+        <span class="go">Leer el guion →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <b>Producto transmedia escolar</b>
+    <p>
+      Comunicación en Ciencia de Datos · Warhammer 40.000 y el coste de iniciación.
+      Datos: Games Workshop, Goblin Trader, Atlántica Juegos, Otra Partida 10 y Kingdom Wargames
+      (sin datos). Warhammer 40.000 es una marca de Games Workshop; este trabajo es educativo
+      y no tiene afiliación comercial.
+    </p>
+  </div>
+</footer>
 
 </body>
 </html>

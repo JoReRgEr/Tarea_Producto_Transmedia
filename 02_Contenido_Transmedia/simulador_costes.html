@@ -1,291 +1,766 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulador de costes — Warhammer 40k</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de costes · Warhammer 40.000</title>
+<meta name="description" content="Simulador de costes de Warhammer 40.000 con precios reales de minoristas: elige tipo de figura, facción y accesorios, y calcula tu presupuesto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #0b0c0f;
-    --panel: #14161a;
-    --accent: #c5a45e;
-    --accent-hover: #e0c48c;
-    --text: #e8e8e8;
-    --muted: #9aa0a6;
-    --border: #2a2d33;
-    --total: #ffd166;
+  :root{
+    --bg:#08080a;
+    --panel:#111113;
+    --panel-2:#16161a;
+    --line:#2a2620;
+    --line-2:#3d362b;
+    --gold:#c8a15c;
+    --gold-2:#e8cf9a;
+    --blood:#8e1f1f;
+    --blood-2:#b6302a;
+    --bone:#e9dfc9;
+    --ash:#a89e8b;
+    --dim:#6e6557;
+    --ok:#8a9a52;
+    --font-display:'Cinzel',Georgia,'Times New Roman',serif;
+    --font-body:'EB Garamond',Georgia,'Times New Roman',serif;
+    --font-mono:'Share Tech Mono','Courier New',monospace;
+    --max:1280px;
+    --pad:clamp(18px,4vw,40px);
   }
-  body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    padding: 40px 20px;
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1000px 600px at 50% -10%, rgba(142,31,31,.18), transparent 62%),
+      radial-gradient(800px 500px at 90% 10%, rgba(200,161,92,.06), transparent 60%),
+      var(--bg);
+    color:var(--bone);
+    font-family:var(--font-body);
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  .container {
-    max-width: 700px;
-    margin: 0 auto;
+
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
   }
-  header {
-    text-align: center;
-    padding-bottom: 30px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 30px;
+
+  ::selection{background:var(--gold);color:#0b0906;}
+
+  h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:0;}
+  a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid rgba(200,161,92,.35);}
+  a:hover{border-color:var(--gold-2);}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);}
+
+  /* ---------- barra ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:12px var(--pad);
+    background:rgba(8,8,10,.84);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
   }
-  h1 {
-    font-size: 1.8rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--font-display);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);white-space:nowrap;
   }
-  .subtitle {
-    color: var(--muted);
-    font-size: 0.95rem;
+  .brand svg{width:20px;height:20px;color:var(--gold);}
+  .top-actions{display:flex;align-items:center;gap:14px;}
+  .top-actions a{font-family:var(--font-display);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);border:0;}
+  .top-actions a:hover{color:var(--bone);}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:12px;color:var(--gold-2);
+    border:1px solid var(--line-2);padding:6px 12px;white-space:nowrap;
+    background:linear-gradient(180deg,#141216,#0c0b0d);
   }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 26px;
-    border-radius: 8px;
-    margin-bottom: 24px;
+  .chip .dot-live{width:7px;height:7px;border-radius:50%;background:var(--blood-2);box-shadow:0 0 10px var(--blood-2);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(44px,6vw,76px) 0 clamp(26px,4vw,40px);}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--ash);margin:0 0 18px;
   }
-  h2 {
-    font-size: 1.2rem;
-    color: var(--accent);
-    margin-bottom: 16px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--gold);opacity:.7;}
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:.05em;text-transform:uppercase;
   }
-  label {
-    display: block;
-    margin: 14px 0 6px;
-    font-weight: 600;
-    color: var(--text);
+  .hero h1 span{color:var(--gold);}
+  .lede{max-width:62ch;color:var(--ash);margin:16px 0 0;font-size:1.06rem;}
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border-top:1px solid var(--line);
   }
-  select, input[type="checkbox"] {
-    width: 100%;
-    padding: 10px;
-    background: #0f1114;
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 6px;
-    font-size: 1rem;
+  .hero-stats > div{padding:14px 24px 0 0;margin-right:24px;border-right:1px solid var(--line);}
+  .hero-stats > div:last-child{border-right:0;margin-right:0;}
+  .hero-stats .k{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);}
+  .hero-stats .v{display:block;font-family:var(--font-display);font-size:20px;color:var(--gold-2);}
+
+  /* ---------- layout ---------- */
+  .layout{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);
+    gap:clamp(18px,3vw,30px);align-items:start;padding-bottom:80px;
   }
-  select option { background: #0f1114; color: var(--text); }
-  .checkbox-group label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: normal;
-    margin: 8px 0;
-    cursor: pointer;
+  @media (max-width:980px){.layout{grid-template-columns:1fr;}}
+
+  .panel{
+    position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);padding:clamp(18px,3vw,28px);margin-bottom:20px;
   }
-  .checkbox-group input[type="checkbox"] {
-    width: auto;
-    margin: 0;
+  .panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.7;}
+  .panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0;}
+  .panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0;}
+
+  .panel h2{
+    font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;align-items:baseline;gap:12px;margin-bottom:16px;
   }
-  .price-tag {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-left: auto;
+  .panel h2 .n{font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:.1em;}
+
+  .hint{color:var(--dim);font-size:.9rem;margin:0 0 14px;}
+
+  /* ---------- rutas rápidas ---------- */
+  .rutas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+  .ruta{
+    font-family:var(--font-display);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    background:transparent;border:1px solid var(--line-2);color:var(--ash);
+    padding:9px 14px;cursor:pointer;transition:all .18s ease;
   }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .ruta:hover{border-color:var(--gold);color:var(--bone);}
+  .ruta b{display:block;font-family:var(--font-mono);font-size:10px;color:var(--gold-2);letter-spacing:.06em;margin-top:3px;}
+  .ruta:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;}
+
+  /* ---------- filtros ---------- */
+  .filtros{margin-bottom:16px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .chip-btn{
+    font-family:var(--font-display);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 12px;background:transparent;border:1px solid var(--line-2);color:var(--ash);
+    cursor:pointer;transition:all .16s ease;
   }
-  .btn {
-    display: inline-block;
-    padding: 12px 24px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.2s;
+  .chip-btn:hover{border-color:var(--gold);color:var(--bone);}
+  .chip-btn.is-on{background:rgba(200,161,92,.12);border-color:var(--gold);color:var(--gold-2);}
+  .chip-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;}
+
+  .search{
+    width:100%;padding:11px 14px;background:#0a0a0c;border:1px solid var(--line);
+    color:var(--bone);font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;
   }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
+  .search::placeholder{color:var(--dim);}
+  .search:focus{outline:0;border-color:var(--gold);}
+
+  /* ---------- productos ---------- */
+  .productos{max-height:540px;overflow:auto;padding-right:6px;}
+  .productos::-webkit-scrollbar{width:8px;}
+  .productos::-webkit-scrollbar-thumb{background:#2c2822;}
+
+  .prod{
+    display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+    padding:12px 14px;border:1px solid var(--line);margin-bottom:8px;
+    background:linear-gradient(180deg,#101013,#0c0c0f);
+    transition:border-color .16s ease,background .16s ease;
   }
-  .btn-primary:hover { background: var(--accent-hover); }
-  .btn-outline {
-    background: transparent;
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    margin-left: 10px;
+  .prod:hover{border-color:var(--line-2);}
+  .prod.is-in{border-color:rgba(200,161,92,.5);background:linear-gradient(180deg,#15130e,#0d0c09);}
+  .prod.is-out{opacity:.5;}
+
+  .prod .name{color:var(--bone);font-size:.98rem;line-height:1.35;}
+  .prod .meta{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:5px;
+    font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--dim);
   }
-  .btn-outline:hover { background: var(--accent); color: var(--bg); }
-  #resultado {
-    margin-top: 24px;
-    padding: 18px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    display: none;
+  .prod .meta .tag{border:1px solid var(--line);padding:1px 6px;}
+  .prod .meta .tag.tipo{color:var(--gold);border-color:rgba(200,161,92,.3);}
+  .prod .meta .tag.out{color:#d08a63;border-color:rgba(208,138,99,.4);}
+
+  .prod .right{display:flex;align-items:center;gap:10px;}
+  .prod .prices{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;}
+  .prod .prices .now{font-family:var(--font-display);font-size:1.05rem;color:var(--gold-2);}
+  .prod .prices .old{font-family:var(--font-mono);font-size:10px;color:var(--dim);text-decoration:line-through;}
+  .prod .prices .off{font-family:var(--font-mono);font-size:9px;color:var(--ok);letter-spacing:.1em;}
+  .prod .prices .off.official{color:var(--gold);}
+
+  .add{
+    width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;
+    background:transparent;border:1px solid var(--line-2);color:var(--gold-2);
+    font-family:var(--font-mono);font-size:17px;line-height:1;cursor:pointer;
+    transition:all .16s ease;
   }
-  #resultado.show { display: block; }
-  .total {
-    font-size: 1.6rem;
-    font-weight: bold;
-    color: var(--total);
-    margin-top: 10px;
+  .add:hover{border-color:var(--gold);background:rgba(200,161,92,.1);}
+  .add.is-on{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#12100b;border-color:var(--gold-2);}
+  .add:disabled{opacity:.3;cursor:not-allowed;}
+  .add:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;}
+
+  .empty{padding:22px;border:1px dashed var(--line);color:var(--dim);font-size:.95rem;text-align:center;}
+
+  /* ---------- accesorios ---------- */
+  .extra{
+    display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);
   }
-  .detalle {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-top: 8px;
-    border-top: 1px solid var(--border);
-    padding-top: 10px;
+  .extra:first-of-type{border-top:0;}
+  .extra .info{flex:1;}
+  .extra .info .n{color:var(--bone);font-size:.96rem;}
+  .extra .info .p{font-family:var(--font-mono);font-size:11px;color:var(--dim);margin-top:2px;}
+  .extra .price{font-family:var(--font-display);color:var(--gold-2);font-size:1rem;white-space:nowrap;}
+
+  .step{display:flex;align-items:center;gap:0;border:1px solid var(--line-2);}
+  .step button{
+    width:32px;height:32px;background:transparent;border:0;color:var(--gold-2);
+    font-family:var(--font-mono);font-size:16px;cursor:pointer;
   }
-  .advertencia {
-    font-size: 0.85rem;
-    color: var(--muted);
-    font-style: italic;
-    margin-top: 16px;
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
+  .step button:hover{background:rgba(200,161,92,.1);}
+  .step span{
+    min-width:38px;text-align:center;font-family:var(--font-mono);font-size:13px;color:var(--bone);
+    border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:32px;
+  }
+  .step button:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px;}
+
+  .toggle{
+    width:34px;height:34px;display:grid;place-items:center;background:transparent;
+    border:1px solid var(--line-2);color:var(--gold-2);cursor:pointer;font-family:var(--font-mono);
+  }
+  .toggle.is-on{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#12100b;border-color:var(--gold-2);}
+
+  /* ---------- resumen ---------- */
+  .resumen{
+    position:sticky;top:84px;
+    border:1px solid var(--line-2);padding:clamp(18px,2.6vw,26px);
+    background:
+      radial-gradient(500px 220px at 100% 0%, rgba(142,31,31,.16), transparent 60%),
+      linear-gradient(180deg,#121013,#0a090b);
+  }
+  @media (max-width:980px){.resumen{position:static;}}
+
+  .resumen h2{font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;}
+
+  .cart-list{list-style:none;margin:0 0 14px;padding:0;max-height:300px;overflow:auto;}
+  .cart-list li{
+    display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;
+    padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem;
+  }
+  .cart-list .cn{color:var(--bone);line-height:1.3;}
+  .cart-list .cq{font-family:var(--font-mono);font-size:10px;color:var(--dim);}
+  .cart-list .cp{font-family:var(--font-display);color:var(--gold-2);font-size:.95rem;}
+  .cart-list .cx{
+    background:transparent;border:0;color:var(--dim);cursor:pointer;
+    font-family:var(--font-mono);font-size:14px;padding:0 2px;
+  }
+  .cart-list .cx:hover{color:var(--blood-2);}
+
+  .totales{border-top:1px solid var(--line-2);padding-top:14px;}
+  .trow{display:flex;justify-content:space-between;font-size:.92rem;color:var(--ash);margin-bottom:6px;}
+  .trow .v{font-family:var(--font-mono);color:var(--bone);}
+  .trow.save .v{color:var(--ok);}
+  .total{
+    display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;
+    padding-top:12px;border-top:1px solid var(--line-2);
+    font-family:var(--font-display);font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);
+  }
+  .total .amount{font-size:1.75rem;color:var(--gold-2);letter-spacing:0;}
+
+  .empty-cart{color:var(--dim);font-size:.9rem;padding:14px 0;text-align:center;}
+
+  .resumen .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--font-display);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    padding:12px 18px;border:1px solid var(--gold);color:#0c0a07;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px -12px rgba(200,161,92,.7);}
+  .btn-ghost{background:transparent;color:var(--gold-2);border:1px solid var(--line-2);}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(200,161,92,.06);box-shadow:none;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;}
+
+  .fineprint{
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+    font-family:var(--font-mono);font-size:10px;line-height:1.6;color:var(--dim);letter-spacing:.03em;
+  }
+
+  .alert{
+    border:1px solid rgba(208,138,99,.4);background:rgba(142,31,31,.1);
+    padding:16px 18px;color:var(--ash);font-size:.95rem;margin-bottom:20px;
+  }
+
+  .foot{position:relative;z-index:2;border-top:1px solid var(--line);padding:28px 0 42px;color:var(--dim);font-size:.84rem;}
+  .foot b{color:var(--gold);font-family:var(--font-display);letter-spacing:.16em;text-transform:uppercase;font-weight:700;}
+
+  @media print{
+    body{background:#fff;color:#111;}
+    body::after,.topbar,.rutas,.filtros,.actions,.add,.step,.toggle,.hero-stats{display:none !important;}
+    .panel,.resumen,.prod{border-color:#bbb !important;background:#fff !important;box-shadow:none !important;}
+    .cart-list .cn,.prod .name,.total .amount{color:#111;}
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1>Simulador de costes</h1>
-    <div class="subtitle">Calcula tu presupuesto personalizado antes de comprar</div>
-  </header>
-
-  <div class="panel">
-    <h2>1. Elige tu facción</h2>
-    <label for="faccion">Facción base</label>
-    <select id="faccion">
-      <option value="0">Selecciona una facción</option>
-      <option value="85000">Space Marines (estimado · verificar en tienda oficial)</option>
-      <option value="70000">Orks (estimado · verificar en tienda oficial)</option>
-      <option value="90000">Necrones (estimado · verificar en tienda oficial)</option>
-    </select>
-
-    <h2>2. Añade accesorios opcionales</h2>
-    <div class="checkbox-group">
-      <label class="row">
-        <span>Set de pinturas</span>
-        <input type="checkbox" value="25000" id="pinturas">
-        <span class="price-tag">+25,00 € (estimado)</span>
-      </label>
-      <label class="row">
-        <span>Códice</span>
-        <input type="checkbox" value="22000" id="codice">
-        <span class="price-tag">+22,00 € (estimado)</span>
-      </label>
-      <label class="row">
-        <span>Dados</span>
-        <input type="checkbox" value="12000" id="dados">
-        <span class="price-tag">+12,00 € (estimado)</span>
-      </label>
-      <label class="row">
-        <span>Pinceles</span>
-        <input type="checkbox" value="15000" id="pinceles">
-        <span class="price-tag">+15,00 € (estimado)</span>
-      </label>
-    </div>
-
-    <button class="btn btn-primary" id="calcular">Calcular presupuesto</button>
-    <button class="btn btn-outline" id="descargar">Descargar presupuesto</button>
-
-    <div id="resultado">
-      <div class="total" id="total">Total: 0,00 €</div>
-      <div class="detalle" id="detalle">Desglose aparecerá aquí.</div>
-    </div>
-
-    <div class="advertencia">
-      Los precios de facciones y accesorios marcados como "estimado" son datos pendientes de verificar en la tienda oficial de Games Workshop / Warhammer.com.
-      El único dato canónico es: Set de Iniciación ~61,50 € · Combat Patrol $177.
-    </div>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/>
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+    </svg>
+    <span>Simulador de costes</span>
   </div>
-</div>
+  <div class="top-actions">
+    <a href="Guia_Compras_Warhammer40k.html">← Guía de compras</a>
+    <span class="chip"><span class="dot-live"></span><span id="top-count">0 ítems</span></span>
+  </div>
+</header>
 
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Herramienta · Producto transmedia</p>
+    <h1>Simulador de <span>costes</span></h1>
+    <p class="lede">
+      Precios reales de minoristas recogidos el 4 de diciembre de 2026, más el dato
+      oficial de Games Workshop. Elige el tipo de figura, la facción y los accesorios:
+      el presupuesto se calcula solo.
+    </p>
+    <div class="hero-stats">
+      <div><span class="k">Productos con precio</span><span class="v" id="stat-prod">—</span></div>
+      <div><span class="k">Descuento medio</span><span class="v" id="stat-off">—</span></div>
+      <div><span class="k">Entrada oficial</span><span class="v">61,50 €</span></div>
+      <div><span class="k">Tiendas</span><span class="v">4</span></div>
+    </div>
+  </section>
+
+  <div class="alert" id="data-error" hidden>
+    No se pudo cargar <code>datos_precios.js</code>. Deja el archivo junto a este HTML
+    y recarga la página.
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- PASO 1 -->
+      <section class="panel" aria-labelledby="t1">
+        <h2 id="t1"><span class="n">01</span> Tipo de figura y facción</h2>
+        <p class="hint">Filtra el catálogo. Pulsa <b>+</b> para añadir una caja al presupuesto.</p>
+
+        <div class="rutas" aria-label="Rutas rápidas">
+          <button type="button" class="ruta" data-ruta="probar">Probar el hobby<b>61,50 €</b></button>
+          <button type="button" class="ruta" data-ruta="ejercito">Montar un ejército<b>138,55 €</b></button>
+          <button type="button" class="ruta" data-ruta="coleccion">Coleccionar<b>265,85 €</b></button>
+        </div>
+
+        <div class="filtros">
+          <div class="chip-row" id="tipos" aria-label="Tipo de figura"></div>
+          <div class="chip-row" id="facciones" aria-label="Facción"></div>
+          <input class="search" id="q" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
+        </div>
+
+        <div class="productos" id="lista"><p class="empty">Cargando catálogo…</p></div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="panel" aria-labelledby="t2">
+        <h2 id="t2"><span class="n">02</span> Pintura y herramientas</h2>
+        <p class="hint">Precios de Otra Partida 10. Un ejército sin pintar sigue siendo un ejército… pero no luce igual.</p>
+        <div id="extras"></div>
+      </section>
+    </div>
+
+    <!-- RESUMEN -->
+    <aside>
+      <div class="resumen">
+        <h2>Tu presupuesto</h2>
+        <ul class="cart-list" id="cart"></ul>
+
+        <div class="totales">
+          <div class="trow"><span>Artículos</span><span class="v" id="t-count">0</span></div>
+          <div class="trow"><span>Subtotal</span><span class="v" id="t-sub">0,00 €</span></div>
+          <div class="trow save"><span>Ahorro vs. PVP</span><span class="v" id="t-save">0,00 €</span></div>
+          <div class="total"><span>Total</span><span class="amount" id="t-total">0,00 €</span></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="descargar">Descargar presupuesto</button>
+          <button type="button" class="btn btn-ghost" id="vaciar">Vaciar</button>
+        </div>
+
+        <p class="fineprint">
+          Precios con IVA de minorista, recogidos el 04-12-2026. El único dato canónico
+          es el oficial: Set de Iniciación 61,50 € · Combat Patrol $177. Verifica siempre
+          antes de comprar.
+        </p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <b>Producto transmedia escolar</b> · Comunicación en Ciencia de Datos · Datos: Goblin Trader, Otra Partida 10 y Games Workshop.
+    Warhammer 40.000 es una marca de Games Workshop; esta página es un trabajo educativo sin afiliación comercial.
+  </div>
+</footer>
+
+<script src="datos_precios.js"></script>
 <script>
-  const accesorios = {
-    pinturas: { id: 'pinturas', nombre: 'Set de pinturas', precio: 25000 },
-    codice:   { id: 'codice',   nombre: 'Códice',           precio: 22000 },
-    dados:    { id: 'dados',    nombre: 'Dados',            precio: 12000 },
-    pinceles: { id: 'pinceles', nombre: 'Pinceles',         precio: 15000 },
-  };
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
 
-  function formatear(cents) {
-    return (cents / 100).toFixed(2).replace('.', ',');
+  var DATA = window.WH40K;
+  if (!DATA) {
+    document.getElementById('data-error').hidden = false;
+    document.getElementById('lista').innerHTML = '<p class="empty">Sin datos.</p>';
+    return;
   }
 
-  document.getElementById('calcular').addEventListener('click', () => {
-    const faccionSelect = document.getElementById('faccion');
-    const base = parseInt(faccionSelect.value, 10) || 0;
-    const faccionTexto = faccionSelect.options[faccionSelect.selectedIndex].text.replace(/\s*\(estimado.*\)/i, '').trim();
+  var TIPOS = {
+    caja: 'Caja de ejército',
+    patrulla: 'Patrulla',
+    tematica: 'Caja temática',
+    personaje: 'Personaje',
+    escuadra: 'Escuadra',
+    vehiculo: 'Vehículo',
+    dreadnought: 'Dreadnought',
+    libro: 'Libro',
+    dados: 'Dados',
+    accesorio: 'Accesorio'
+  };
 
-    let total = base;
-    const seleccionados = [];
+  var productos = DATA.productos.slice();
+  var extraPaint = { id: 'paint', nombre: 'Bote de pintura (18 ml)', precio: 3.30, tipo: 'Pintura' };
 
-    if (base > 0) seleccionados.push({ nombre: faccionTexto, precio: base });
+  /* índice rápido para precios */
+  var INDEX = {};
+  productos.forEach(function (p) { INDEX[p.id] = p; });
+  DATA.accesorios.forEach(function (a) { INDEX[a.id] = { id: a.id, nombre: a.nombre, precio: a.precio, tipo: a.tipo, pvp: null }; });
+  INDEX['paint'] = extraPaint;
 
-    Object.values(accesorios).forEach((acc) => {
-      const cb = document.getElementById(acc.id);
-      if (cb.checked) {
-        total += acc.precio;
-        seleccionados.push({ nombre: acc.nombre, precio: acc.precio });
-      }
-    });
+  var EXTRAS = [
+    { id: 'ac-02', nombre: 'Set de pinceles sintéticos (0, 1 y 2)', nota: 'Detalle · 3 pinceles' },
+    { id: 'ac-04', nombre: 'Pincel redondo sintético 4/0', nota: 'Detalle fino' },
+    { id: 'ac-01', nombre: 'Dry Brush Set pelo natural (S, M y L)', nota: 'Para luces y texturas' },
+    { id: 'ac-17', nombre: 'Barniz acrílico mate en aerosol 400 ml', nota: 'Protege la pintura' }
+  ];
 
-    const totalDiv = document.getElementById('total');
-    const detalleDiv = document.getElementById('detalle');
-    const resultado = document.getElementById('resultado');
+  var KEY = 'wh40k-simulador-v1';
+  var cart = {};
 
-    totalDiv.textContent = `Total estimado: ${formatear(total)} €`;
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (saved && typeof saved === 'object') cart = saved;
+  } catch (e) { cart = {}; }
 
-    let html = '<strong>Desglose:</strong><ul style="margin-left:20px; margin-top:6px; color:#e8e8e8;">';
-    seleccionados.forEach((s) => {
-      html += `<li>${s.nombre}: ${formatear(s.precio)} €</li>`;
-    });
-    html += '</ul>';
-    detalleDiv.innerHTML = html;
-
-    resultado.classList.add('show');
-    resultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  /* limpia ids que ya no existen */
+  Object.keys(cart).forEach(function (id) {
+    if (!INDEX[id] || !(cart[id] > 0)) delete cart[id];
   });
 
-  document.getElementById('descargar').addEventListener('click', () => {
-    const faccionSelect = document.getElementById('faccion');
-    const base = parseInt(faccionSelect.value, 10) || 0;
-    const faccionTexto = faccionSelect.options[faccionSelect.selectedIndex].text;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+  }
 
-    let total = base;
-    const lineas = [];
-    lineas.push('PRESUPUESTO WARHAMMER 40K');
-    lineas.push('========================');
-    lineas.push('');
-    lineas.push('Facción base: ' + faccionTexto);
-    if (base > 0) { total += 0; lineas.push('Precio base: ' + formatear(base) + ' €'); }
+  /* ---------- formato ---------- */
+  var eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+  function money(n) { return eur.format(n); }
 
-    Object.values(accesorios).forEach((acc) => {
-      const cb = document.getElementById(acc.id);
-      if (cb.checked) {
-        total += acc.precio;
-        lineas.push('- ' + acc.nombre + ': ' + formatear(acc.precio) + ' €');
-      }
+  function pctOff(p) {
+    if (!p.pvp || p.pvp <= p.precio) return 0;
+    return Math.round((1 - p.precio / p.pvp) * 100);
+  }
+
+  /* ---------- filtros ---------- */
+  var filtroTipo = 'todos';
+  var filtroFaccion = 'todas';
+  var busqueda = '';
+
+  var tiposEl = document.getElementById('tipos');
+  var faccionesEl = document.getElementById('facciones');
+
+  function buildChips() {
+    var usados = {};
+    productos.forEach(function (p) { usados[p.tipo] = true; });
+
+    var tiposHtml = '<button type="button" class="chip-btn is-on" data-tipo="todos">Todos</button>';
+    Object.keys(TIPOS).forEach(function (t) {
+      if (!usados[t]) return;
+      tiposHtml += '<button type="button" class="chip-btn" data-tipo="' + t + '">' + TIPOS[t] + '</button>';
+    });
+    tiposEl.innerHTML = tiposHtml;
+
+    var facs = [];
+    productos.forEach(function (p) { if (facs.indexOf(p.faccion) === -1 && p.faccion !== 'Neutral') facs.push(p.faccion); });
+    facs.sort();
+
+    var facHtml = '<button type="button" class="chip-btn is-on" data-faccion="todas">Todas</button>';
+    facs.forEach(function (f) {
+      facHtml += '<button type="button" class="chip-btn" data-faccion="' + f + '">' + f + '</button>';
+    });
+    faccionesEl.innerHTML = facHtml;
+  }
+
+  function renderLista() {
+    var el = document.getElementById('lista');
+    var scrollTop = el.scrollTop;
+    var q = busqueda.trim().toLowerCase();
+    var list = productos.filter(function (p) {
+      if (filtroTipo !== 'todos' && p.tipo !== filtroTipo) return false;
+      if (filtroFaccion !== 'todas' && p.faccion !== filtroFaccion) return false;
+      if (q && p.nombre.toLowerCase().indexOf(q) === -1) return false;
+      return true;
     });
 
-    lineas.push('');
-    lineas.push('TOTAL ESTIMADO: ' + formatear(total) + ' €');
-    lineas.push('');
-    lineas.push('Nota: Precios marcados como estimado son pendientes de verificar en la tienda oficial de Games Workshop / Warhammer.com.');
-    lineas.push('Dato canónico: Set de Iniciación ~61,50 € · Combat Patrol $177.');
+    if (!list.length) {
+      el.innerHTML = '<p class="empty">Ningún producto coincide con el filtro.</p>';
+      return;
+    }
 
-    const contenido = lineas.join('\n');
-    const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    var html = '';
+    list.forEach(function (p) {
+      var off = pctOff(p);
+      var inCart = !!cart[p.id];
+      var agotado = p.estado === 'Agotado';
+
+      html += '<div class="prod' + (inCart ? ' is-in' : '') + (agotado ? ' is-out' : '') + '">' +
+        '<div>' +
+          '<div class="name">' + p.nombre + '</div>' +
+          '<div class="meta">' +
+            '<span class="tag">' + p.faccion + '</span>' +
+            '<span class="tag tipo">' + (TIPOS[p.tipo] || p.tipo) + '</span>' +
+            (agotado ? '<span class="tag out">Agotado</span>' : '') +
+            (p.estado === 'Oficial' ? '<span class="tag out">Oficial</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="right">' +
+          '<div class="prices">' +
+            (p.pvp ? '<span class="old">' + money(p.pvp) + '</span>' : '') +
+            '<span class="now">' + money(p.precio) + '</span>' +
+            (off ? '<span class="off">−' + off + ' %</span>'
+                 : (p.estado === 'Oficial' ? '<span class="off official">Oficial</span>' : '')) +
+          '</div>' +
+          '<button type="button" class="add' + (inCart ? ' is-on' : '') + '" data-add="' + p.id + '"' +
+            (agotado ? ' disabled' : '') +
+            ' aria-label="' + (inCart ? 'Quitar' : 'Añadir') + ' ' + p.nombre + '">' +
+            (inCart ? '✓' : '+') +
+          '</button>' +
+        '</div>' +
+      '</div>';
+    });
+
+    el.innerHTML = html;
+    el.scrollTop = scrollTop;
+  }
+
+  /* ---------- extras ---------- */
+  function renderExtras() {
+    var html =
+      '<div class="extra">' +
+        '<div class="info">' +
+          '<div class="n">Bote de pintura (18 ml)</div>' +
+          '<div class="p">Game Color / Xpress Color · 3,30–4,20 €</div>' +
+        '</div>' +
+        '<div class="price" style="margin-right:14px;">3,30 €</div>' +
+        '<div class="step">' +
+          '<button type="button" data-paint="-1" aria-label="Quitar un bote">−</button>' +
+          '<span id="paint-qty">' + (cart['paint'] || 0) + '</span>' +
+          '<button type="button" data-paint="1" aria-label="Añadir un bote">+</button>' +
+        '</div>' +
+      '</div>';
+
+    EXTRAS.forEach(function (ex) {
+      var item = INDEX[ex.id];
+      if (!item) return;
+      var on = !!cart[ex.id];
+      html += '<div class="extra">' +
+        '<div class="info">' +
+          '<div class="n">' + item.nombre + '</div>' +
+          '<div class="p">' + ex.nota + '</div>' +
+        '</div>' +
+        '<div class="price" style="margin-right:14px;">' + money(item.precio) + '</div>' +
+        '<button type="button" class="toggle' + (on ? ' is-on' : '') + '" data-toggle="' + ex.id + '"' +
+          ' aria-pressed="' + on + '" aria-label="Añadir ' + item.nombre + '">' + (on ? '✓' : '+') + '</button>' +
+      '</div>';
+    });
+
+    document.getElementById('extras').innerHTML = html;
+  }
+
+  /* ---------- carrito ---------- */
+  function add(id) {
+    if (cart[id]) { delete cart[id]; }
+    else { cart[id] = 1; }
+    save(); renderAll();
+  }
+
+  function setPaint(delta) {
+    var n = (cart['paint'] || 0) + delta;
+    if (n < 0) n = 0;
+    if (n > 30) n = 30;
+    if (n === 0) delete cart['paint']; else cart['paint'] = n;
+    save(); renderAll();
+  }
+
+  function renderCart() {
+    var ids = Object.keys(cart);
+    var count = 0, sub = 0, saveTotal = 0;
+    var html = '';
+
+    ids.forEach(function (id) {
+      var p = INDEX[id];
+      if (!p) return;
+      var qty = cart[id];
+      var line = p.precio * qty;
+      count += qty;
+      sub += line;
+      if (p.pvp) saveTotal += (p.pvp - p.precio) * qty;
+
+      html += '<li>' +
+        '<span class="cn">' + p.nombre + '</span>' +
+        '<span class="cq">' + qty + ' ×</span>' +
+        '<span class="cp">' + money(line) + '</span>' +
+        '<button type="button" class="cx" data-remove="' + id + '" aria-label="Quitar ' + p.nombre + '">×</button>' +
+      '</li>';
+    });
+
+    document.getElementById('cart').innerHTML = html || '<li class="empty-cart">Aún no has añadido nada.</li>';
+    document.getElementById('t-count').textContent = count;
+    document.getElementById('t-sub').textContent = money(sub);
+    document.getElementById('t-save').textContent = money(saveTotal);
+    document.getElementById('t-total').textContent = money(sub);
+    document.getElementById('top-count').textContent = count + (count === 1 ? ' ítem' : ' ítems');
+
+    document.getElementById('descargar').disabled = count === 0;
+    document.getElementById('vaciar').disabled = count === 0;
+  }
+
+  function renderAll() {
+    renderLista();
+    renderExtras();
+    renderCart();
+  }
+
+  /* ---------- eventos ---------- */
+  tiposEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-tipo]');
+    if (!btn) return;
+    filtroTipo = btn.getAttribute('data-tipo');
+    Array.prototype.forEach.call(tiposEl.children, function (b) { b.classList.toggle('is-on', b === btn); });
+    renderLista();
+  });
+
+  faccionesEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-faccion]');
+    if (!btn) return;
+    filtroFaccion = btn.getAttribute('data-faccion');
+    Array.prototype.forEach.call(faccionesEl.children, function (b) { b.classList.toggle('is-on', b === btn); });
+    renderLista();
+  });
+
+  document.getElementById('q').addEventListener('input', function (e) {
+    busqueda = e.target.value;
+    renderLista();
+  });
+
+  document.getElementById('lista').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    add(btn.getAttribute('data-add'));
+  });
+
+  document.getElementById('extras').addEventListener('click', function (e) {
+    var p = e.target.closest('[data-paint]');
+    if (p) { setPaint(parseInt(p.getAttribute('data-paint'), 10)); return; }
+    var t = e.target.closest('[data-toggle]');
+    if (t) add(t.getAttribute('data-toggle'));
+  });
+
+  document.getElementById('cart').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    delete cart[btn.getAttribute('data-remove')];
+    save(); renderAll();
+  });
+
+  document.getElementById('vaciar').addEventListener('click', function () {
+    if (!window.confirm('¿Vaciar el presupuesto?')) return;
+    cart = {};
+    save(); renderAll();
+  });
+
+  /* ---------- rutas rápidas ---------- */
+  document.querySelectorAll('[data-ruta]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var r = btn.getAttribute('data-ruta');
+      cart = {};
+      if (r === 'probar') {
+        cart['gw-set'] = 1;
+      } else if (r === 'ejercito') {
+        cart['gt-20'] = 1;
+        cart['ac-04'] = 1;
+        cart['paint'] = 5;
+      } else if (r === 'coleccion') {
+        cart['gt-05'] = 1;
+        cart['gt-48'] = 1;
+        cart['ac-02'] = 1;
+        cart['ac-17'] = 1;
+        cart['paint'] = 10;
+      }
+      save(); renderAll();
+      document.querySelector('.resumen').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  /* ---------- descarga ---------- */
+  document.getElementById('descargar').addEventListener('click', function () {
+    var lines = [];
+    var count = 0, sub = 0, saveTotal = 0;
+    var conDescuento = [];
+
+    lines.push('PRESUPUESTO · WARHAMMER 40.000');
+    lines.push('Guía de compras inteligentes · Simulador de costes');
+    lines.push('Fecha: ' + new Date().toLocaleDateString('es-ES'));
+    lines.push('==========================================');
+    lines.push('');
+
+    Object.keys(cart).forEach(function (id) {
+      var p = INDEX[id];
+      if (!p) return;
+      var qty = cart[id];
+      var line = p.precio * qty;
+      count += qty;
+      sub += line;
+      if (p.pvp) saveTotal += (p.pvp - p.precio) * qty;
+      conDescuento.push(p);
+
+      lines.push('• ' + p.nombre);
+      lines.push('   ' + qty + ' × ' + money(p.precio) + ' = ' + money(line) +
+        (p.tienda ? '   [' + p.tienda + ']' : ''));
+    });
+
+    lines.push('');
+    lines.push('------------------------------------------');
+    lines.push('Artículos: ' + count);
+    lines.push('Subtotal:  ' + money(sub));
+    lines.push('Ahorro vs. PVP: ' + money(saveTotal));
+    lines.push('TOTAL:     ' + money(sub));
+    lines.push('');
+    lines.push('Nota: precios de minorista recogidos el 04-12-2026. El dato canónico');
+    lines.push('oficial es Set de Iniciación 61,50 € · Combat Patrol $177');
+    lines.push('(Games Workshop / Warhammer.com). Verifica antes de comprar.');
+
+    var blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
     a.href = url;
     a.download = 'presupuesto_warhammer40k.txt';
     document.body.appendChild(a);
@@ -293,6 +768,19 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
+
+  /* ---------- estadísticas ---------- */
+  var conPvp = productos.filter(function (p) { return p.pvp; });
+  var mediaOff = conPvp.length
+    ? Math.round(conPvp.reduce(function (s, p) { return s + pctOff(p); }, 0) / conPvp.length)
+    : 0;
+
+  document.getElementById('stat-prod').textContent = productos.length;
+  document.getElementById('stat-off').textContent = '−' + mediaOff + ' %';
+
+  buildChips();
+  renderAll();
+});
 </script>
 
 </body>
